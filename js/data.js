@@ -412,6 +412,28 @@ window.EC_DATA = {
     { num: 3, beer: 'Up & Out Hazy IPA', brewery: '2SP Brewing Company', abv: '6.0%' }
   ],
 
+  smartHomePresets: [
+    { id: 'amber', name: 'AMBER TUBE', colors: ['#f59e0b', '#fbbf24', '#ea580c', '#d97706'] },
+    { id: 'rink', name: 'ICE RINK', colors: ['#38bdf8', '#0ea5e9', '#e0f2fe', '#0284c7'] },
+    { id: 'race', name: 'RACE FLAG', colors: ['#22c55e', '#f59e0b', '#ef4444', '#22c55e'] },
+    { id: 'mint', name: 'CRT PHOSPHOR', colors: ['#10b981', '#34d399', '#059669', '#6ee7b7'] }
+  ],
+
+  smartHomeNodes: [
+    { id: 'ha', name: 'Home Assistant Core', meta: 'MQTT + HACS · 24/7', on: true },
+    { id: 'esp32', name: 'Custom ESP32 Chips', meta: 'Sensors · Relays · Telemetry', on: true },
+    { id: 'wled', name: 'WLED House & Rig Strips', meta: 'Race Hub + CS2 Synced', on: true },
+    { id: 'pi', name: 'Raspberry Pi Smart Mirrors', meta: 'MagicMirror² + Photo Wall', on: true }
+  ],
+
+  hobbies: [
+    'Smart Home Lab — running Home Assistant, building custom ESP32 chips, WLED lighting setups, and Raspberry Pi smart mirrors',
+    'Ice Hockey — hitting the ice & running the serverless Knights Hockey portal',
+    'Guitar — two decades of pointy headstocks, Floyd Roses, and high-gain riffs',
+    'Gaming & Esports — former sponsored video game player ($50/mo at UD ’04!) + CS2 5v10 broadcast dashboards',
+    'Sim Racing — Automobilista 2 & Assetto Corsa Rally telemetry synced to Home Assistant & WLED'
+  ],
+
   fallbackDadJokes: [
     'Why do programmers prefer dark mode? Because light attracts bugs.',
     'I told my wife she was drawing her eyebrows too high. She looked surprised.',

@@ -779,6 +779,171 @@
     });
   }
 
+  function initSmartHomeLab() {
+    const strip = $('#wled-strip');
+    const presetsWrap = $('#wled-presets');
+    const nodesWrap = $('#smarthome-nodes');
+    if (!strip || !presetsWrap || !nodesWrap) return;
+
+    const nodes = DATA.smartHomeNodes.map((n) => ({ ...n }));
+    let activePreset = DATA.smartHomePresets[0];
+    let step = 0;
+
+    strip.innerHTML = Array.from({ length: 16 }, () => `<span class="wled-pixel"></span>`).join('');
+    const pixels = Array.from(strip.querySelectorAll('.wled-pixel'));
+
+    presetsWrap.innerHTML = DATA.smartHomePresets
+      .map(
+        (p, i) => `
+      <button type="button" class="guitar-chip ${i === 0 ? 'is-active' : ''}" data-preset="${p.id}">${p.name}</button>
+    `
+      )
+      .join('');
+
+    function renderNodes() {
+      nodesWrap.innerHTML = nodes
+        .map(
+          (n) => `
+        <button type="button" class="node-switch ${n.on ? 'is-on' : ''}" data-node="${n.id}" aria-pressed="${n.on}">
+          <span>
+            <span class="node-name">${n.name}</span>
+            <span class="node-meta">${n.meta}</span>
+          </span>
+          <span class="led ${n.on ? 'led--mint' : ''}" aria-hidden="true"></span>
+        </button>
+      `
+        )
+        .join('');
+
+      const onlineCount = nodes.filter((n) => n.on).length;
+      const wledOn = nodes.find((n) => n.id === 'wled')?.on;
+      $('#smarthome-status').textContent = `${onlineCount} / ${nodes.length} NODES ONLINE · ${wledOn ? `WLED ${activePreset.name}` : 'WLED STANDBY'}`;
+    }
+
+    presetsWrap.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-preset]');
+      if (!btn) return;
+      activePreset = DATA.smartHomePresets.find((p) => p.id === btn.dataset.preset) || activePreset;
+      presetsWrap.querySelectorAll('[data-preset]').forEach((b) => b.classList.toggle('is-active', b.dataset.preset === activePreset.id));
+      AUDIO.playClick(760);
+      renderNodes();
+    });
+
+    nodesWrap.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-node]');
+      if (!btn) return;
+      const target = nodes.find((n) => n.id === btn.dataset.node);
+      if (!target) return;
+      target.on = !target.on;
+      AUDIO.playClick(target.on ? 720 : 480);
+      renderNodes();
+      showToast(`${target.name}: ${target.on ? 'ONLINE' : 'OFFLINE'}`);
+    });
+
+    renderNodes();
+
+    setInterval(() => {
+      const wledOn = nodes.find((n) => n.id === 'wled')?.on;
+      step = (step + 1) % 16;
+      pixels.forEach((px, idx) => {
+        if (!wledOn) {
+          px.style.background = 'rgba(255, 255, 255, 0.05)';
+          px.style.boxShadow = 'none';
+          return;
+        }
+        const color = activePreset.colors[(idx + step) % activePreset.colors.length];
+        const wave = 0.45 + 0.55 * Math.abs(Math.sin((idx + step) * 0.45));
+        px.style.background = color;
+        px.style.opacity = String(wave.toFixed(2));
+        px.style.boxShadow = `0 0 8px ${color}88`;
+      });
+    }, 150);
+  }
+
+  function initArenaModule() {
+    let mode = 'hockey';
+    let goals = 3;
+    let clutches = 5;
+    let lampTimer = null;
+
+    const renderMode = () => {
+      $('#arena-mode-hockey').classList.toggle('is-active', mode === 'hockey');
+      $('#arena-mode-esports').classList.toggle('is-active', mode === 'esports');
+
+      if (mode === 'hockey') {
+        $('#arena-badge').textContent = 'KNIGHTS HOCKEY';
+        $('#arena-kicker').textContent = 'ON THE ICE // SERVERLESS AWS PORTAL';
+        $('#arena-stat1-label').textContent = 'Knights Goals';
+        $('#arena-stat1-val').textContent = String(goals).padStart(2, '0');
+        $('#arena-stat2-label').textContent = 'Period';
+        $('#arena-stat2-val').textContent = '3RD';
+        $('#arena-stat3-label').textContent = 'Rink';
+        $('#arena-stat3-val').textContent = 'ICE';
+        $('#arena-note').textContent =
+          'Lifelong ice hockey player & builder of the NHL-style Knights Hockey team portal (schedules, skater/goalie stats, and game-day rosters on AWS).';
+        $('#btn-arena-trigger').textContent = 'SOUND GOAL HORN';
+        $('#arena-repo-link').textContent = 'KNIGHTS HOCKEY ↗';
+        $('#arena-repo-link').href = 'https://github.com/echang15/knights-hockey';
+      } else {
+        $('#arena-badge').textContent = '$50/MO · UD ’04';
+        $('#arena-kicker').textContent = 'FORMER SPONSORED VIDEO GAME PLAYER';
+        $('#arena-stat1-label').textContent = 'Clutch Rounds';
+        $('#arena-stat1-val').textContent = String(clutches).padStart(2, '0');
+        $('#arena-stat2-label').textContent = 'Contract';
+        $('#arena-stat2-val').textContent = '$50';
+        $('#arena-stat3-label').textContent = 'CS2 Dash';
+        $('#arena-stat3-val').textContent = '5v10';
+        $('#arena-note').textContent =
+          'Former sponsored competitive video game player in college (a glorious $50/month!) — now building 1080p CS2 stadium broadcast dashboards with WLED cues.';
+        $('#btn-arena-trigger').textContent = 'TRIGGER CLUTCH ACE';
+        $('#arena-repo-link').textContent = 'CS2 STADIUM DASH ↗';
+        $('#arena-repo-link').href = 'https://github.com/echang15/cs2-dash';
+      }
+    };
+
+    $('#arena-mode-hockey').addEventListener('click', () => {
+      mode = 'hockey';
+      AUDIO.playClick(660);
+      renderMode();
+    });
+
+    $('#arena-mode-esports').addEventListener('click', () => {
+      mode = 'esports';
+      AUDIO.playClick(740);
+      renderMode();
+    });
+
+    $('#btn-arena-trigger').addEventListener('click', () => {
+      const lamp = $('#goal-lamp');
+      const lampLed = $('#goal-lamp-led');
+      const lampText = $('#goal-lamp-text');
+
+      if (mode === 'hockey') {
+        goals++;
+        AUDIO.playGoalHorn();
+        lampText.textContent = 'GOAL!!';
+        showToast('🚨 KNIGHTS SCORE! Goal horn sounded!');
+      } else {
+        clutches++;
+        AUDIO.playFanfare();
+        lampText.textContent = 'ACE!!';
+        showToast('🏆 1v4 CLUTCH! Sponsored gamer muscle memory still intact.');
+      }
+
+      renderMode();
+      lamp.classList.add('is-flashing');
+      lampLed.className = 'led led--vermilion';
+      clearTimeout(lampTimer);
+      lampTimer = setTimeout(() => {
+        lamp.classList.remove('is-flashing');
+        lampLed.className = 'led';
+        lampText.textContent = 'STANDBY';
+      }, 1300);
+    });
+
+    renderMode();
+  }
+
   /* ------------------------------------------------------------------------
      COMMAND PALETTE (⌘K / Ctrl+K)
      ------------------------------------------------------------------------ */
@@ -789,9 +954,10 @@
       { title: 'Launch Interactive Terminal', sub: 'eric@ec82:~$', run: () => openTerminal() },
       { title: 'Jump to Career Signal Path', sub: 'Barclays · JPMC · Top Line · UD', run: () => $('#career').scrollIntoView({ behavior: 'smooth' }) },
       { title: 'Jump to Cartridge Bay (Repos)', sub: 'Live GitHub Explorer', run: () => $('#repos').scrollIntoView({ behavior: 'smooth' }) },
-      { title: 'Jump to Off The Clock Rack', sub: 'Guitars · Sim Racing · Dad Jokes · On Tap', run: () => $('#playground').scrollIntoView({ behavior: 'smooth' }) },
+      { title: 'Jump to Off The Clock Rack', sub: 'Smart Home · Hockey · Guitar · Esports · Sim', run: () => $('#playground').scrollIntoView({ behavior: 'smooth' }) },
+      { title: 'Sound Ice Hockey Goal Horn', sub: 'Knights Hockey Arena Module', run: () => { $('#playground').scrollIntoView({ behavior: 'smooth' }); $('#arena-mode-hockey').click(); $('#btn-arena-trigger').click(); } },
       { title: 'Toggle Studio Chassis Theme', sub: 'Dark Studio / Dieter Rams Cream', run: () => $('#btn-theme-toggle').click() },
-      { title: 'Pull Fresh Dad Joke', sub: 'MMM-Dad-Jokes MagicMirror²', run: () => { $('#playground').scrollIntoView({ behavior: 'smooth' }); $('#btn-new-joke').click(); } }
+      { title: 'Pull Fresh Dad Joke', sub: 'Pi Smart Mirror · MMM-Dad-Jokes', run: () => { $('#playground').scrollIntoView({ behavior: 'smooth' }); $('#btn-new-joke').click(); } }
     ];
 
     repos
@@ -915,7 +1081,7 @@
     };
 
     print('EC-82 WORKSTATION OS v2.6 // ERIC CHANG (echang15)', 'term-accent');
-    print('Type "help" for available commands. Try "whoami", "career", "play thwack", or "joke".', 'term-muted');
+    print('Type "help" for available commands. Try "whoami", "hobbies", "horn", or "play thwack".', 'term-muted');
 
     function handleCommand(raw) {
       const cmd = raw.trim();
@@ -926,7 +1092,7 @@
 
       switch (verb) {
         case 'help':
-          print('Commands: whoami | career | patents | repos | play <game> | guitars | taps | lessons | joke | linkedin | theme | clear');
+          print('Commands: whoami | career | patents | hobbies | repos | play <game> | guitars | taps | horn | lessons | joke | linkedin | theme | clear');
           break;
         case 'whoami':
           print(`${DATA.profile.name} (@${DATA.profile.handle}) — ${DATA.profile.headline}`);
@@ -937,6 +1103,14 @@
           break;
         case 'patents':
           print('20+ patent filings (11 granted) during 17 years at JPMorganChase — named Prolific Inventor.', 'term-accent');
+          break;
+        case 'hobbies':
+          print('Off The Clock — Hardware & Hobbies:');
+          DATA.hobbies.forEach((h) => print(`  • ${h}`));
+          break;
+        case 'horn':
+          AUDIO.playGoalHorn();
+          print('🚨 HONNNNNNNNK!! Knights Hockey goal horn sounded!', 'term-accent');
           break;
         case 'repos':
           print(`Top featured builds (${repos.length} cataloged):`);
@@ -1081,6 +1255,8 @@
     initSynthConsole();
     initCareerSection();
     initRepoBay();
+    initSmartHomeLab();
+    initArenaModule();
     initShredRack();
     initRaceHub();
     initDadJokes();

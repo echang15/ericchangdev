@@ -235,6 +235,42 @@
     });
   }
 
+  function playGoalHorn() {
+    if (!state.enabled) return;
+    const ctx = ensureContext();
+    if (!ctx) return;
+
+    const now = ctx.currentTime;
+    const freqs = [116.54, 146.83, 174.61, 233.08]; // Deep stadium brass chord
+    const shaper = ctx.createWaveShaper();
+    shaper.curve = makeDistortionCurve(85);
+
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(920, now);
+    filter.Q.value = 2.2;
+
+    const env = ctx.createGain();
+    env.gain.setValueAtTime(0.001, now);
+    env.gain.linearRampToValueAtTime(0.42, now + 0.04);
+    env.gain.setValueAtTime(0.38, now + 0.62);
+    env.gain.exponentialRampToValueAtTime(0.001, now + 0.92);
+
+    shaper.connect(filter);
+    filter.connect(env);
+    env.connect(state.master);
+
+    freqs.forEach((f, idx) => {
+      const osc = ctx.createOscillator();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(f, now);
+      osc.detune.setValueAtTime((idx - 1.5) * 6, now);
+      osc.connect(shaper);
+      osc.start(now);
+      osc.stop(now + 0.95);
+    });
+  }
+
   window.EC_AUDIO = {
     state,
     ensureContext,
@@ -245,6 +281,7 @@
     stopEngine,
     playShiftPop,
     playFanfare,
+    playGoalHorn,
     getAnalyser: () => state.analyser,
     setEnabled(val) {
       state.enabled = Boolean(val);

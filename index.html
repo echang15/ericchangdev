@@ -76,7 +76,7 @@
                 Prolific inventor, engineering leader, and relentless builder of playful, interactive things.
               </p>
               <p class="hero-bio">
-                Today I run the Global Expert Engineer Programme and drive <strong>AI adoption for 20,000+ engineers</strong> at Barclays, following 17 years and <strong>20+ patent filings (11 granted)</strong> at JPMorganChase. Off the clock, I build sim-racing telemetry rigs, 8-bit browser games, smart-home hacks, and collect pointy guitars.
+                Today I run the Global Expert Engineer Programme and drive <strong>AI adoption for 20,000+ engineers</strong> at Barclays, following 17 years and <strong>20+ patent filings (11 granted)</strong> at JPMorganChase. Off the clock: <strong>smart home tinkering</strong> (Home Assistant, custom ESP32 chips, WLED setups, Raspberry Pi smart mirrors), <strong>ice hockey</strong>, <strong>guitar</strong>, sim racing, and proud <strong>former sponsored video game player</strong>.
               </p>
             </div>
 
@@ -348,15 +348,90 @@
         <div class="section-head">
           <div>
             <div class="section-tag">03 // Off The Clock — Hardware Rack</div>
-            <h2 class="section-title">Interests You Can Actually Play With</h2>
+            <h2 class="section-title">Hobbies You Can Actually Play With</h2>
           </div>
           <p class="section-desc">
-            Every rack unit below is inspired by a real obsession and repo — strum a power chord, bounce the sim-rig rev limiter, pull a live dad joke, or pour a tap.
+            Every rack unit reflects a real obsession — smart home builds (Home Assistant, ESP32, WLED, Pi smart mirrors), ice hockey, guitar, sim racing, and my former sponsored gamer days.
           </p>
         </div>
 
         <div class="playground-grid">
-          <!-- MODULE A: GUITAR SHRED RACK -->
+          <!-- MODULE 1: SMART HOME LAB (HA, ESP32, WLED, PI) -->
+          <div class="module screws">
+            <div class="module-header">
+              <span class="module-label">
+                <span class="led led--mint" aria-hidden="true"></span>
+                SMART HOME LAB // HA · ESP32 · WLED · PI
+              </span>
+              <a href="https://github.com/echang15/hacs-simracing" target="_blank" rel="noopener noreferrer" class="module-code">HACS + MQTT ↗</a>
+            </div>
+
+            <div class="wled-strip" id="wled-strip" aria-label="Interactive WLED animated LED strip"></div>
+
+            <div class="wled-presets" id="wled-presets" role="group" aria-label="WLED scene presets"></div>
+
+            <div class="smarthome-grid" id="smarthome-nodes" aria-label="Smart home hardware toggles"></div>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+              <span class="module-code" id="smarthome-status">4 / 4 NODES ONLINE · MQTT ACTIVE</span>
+              <a href="https://github.com/echang15/local-photo-wall" target="_blank" rel="noopener noreferrer" class="hw-btn hw-btn--sm">PI PHOTO WALL ↗</a>
+            </div>
+          </div>
+
+          <!-- MODULE 2: ICE HOCKEY & FORMER SPONSORED VIDEO GAME PLAYER -->
+          <div class="module screws">
+            <div class="module-header">
+              <span class="module-label">
+                <span class="led led--vermilion" aria-hidden="true"></span>
+                ICE HOCKEY &amp; SPONSORED GAMER
+              </span>
+              <span class="module-code">RINK + ARENA</span>
+            </div>
+
+            <div class="arena-mode-bar">
+              <div class="wave-switch" role="group" aria-label="Arena mode switch">
+                <button type="button" class="wave-btn is-active" id="arena-mode-hockey" data-mode="hockey">ICE HOCKEY</button>
+                <button type="button" class="wave-btn" id="arena-mode-esports" data-mode="esports">SPONSORED GAMER</button>
+              </div>
+              <span class="module-code" id="arena-badge">KNIGHTS HOCKEY</span>
+            </div>
+
+            <div class="oled-screen has-scanlines arena-screen">
+              <div class="arena-top">
+                <span id="arena-kicker">ON THE ICE // SERVERLESS AWS PORTAL</span>
+                <span class="goal-lamp" id="goal-lamp">
+                  <span class="led" id="goal-lamp-led" aria-hidden="true"></span>
+                  <span id="goal-lamp-text">STANDBY</span>
+                </span>
+              </div>
+
+              <div class="arena-score-row">
+                <div>
+                  <div class="arena-stat-label" id="arena-stat1-label">Knights Goals</div>
+                  <div class="arena-stat-val" id="arena-stat1-val">03</div>
+                </div>
+                <div style="text-align:center;">
+                  <div class="arena-stat-label" id="arena-stat2-label">Period</div>
+                  <div class="arena-stat-val" id="arena-stat2-val">3RD</div>
+                </div>
+                <div style="text-align:right;">
+                  <div class="arena-stat-label" id="arena-stat3-label">Position</div>
+                  <div class="arena-stat-val" id="arena-stat3-val">ICE</div>
+                </div>
+              </div>
+
+              <p class="arena-note" id="arena-note">
+                Lifelong ice hockey player &amp; builder of the NHL-style Knights Hockey team portal (schedules, skater/goalie stats, and game-day rosters on AWS).
+              </p>
+            </div>
+
+            <div class="arena-actions">
+              <button type="button" class="hw-btn hw-btn--primary" id="btn-arena-trigger" style="flex:1;">SOUND GOAL HORN</button>
+              <a href="https://github.com/echang15/knights-hockey" target="_blank" rel="noopener noreferrer" class="hw-btn hw-btn--sm" id="arena-repo-link">KNIGHTS HOCKEY ↗</a>
+            </div>
+          </div>
+
+          <!-- MODULE 3: GUITAR SHRED RACK -->
           <div class="module screws">
             <div class="module-header">
               <span class="module-label">
@@ -384,7 +459,7 @@
             </div>
           </div>
 
-          <!-- MODULE B: RACE HUB TELEMETRY -->
+          <!-- MODULE 4: RACE HUB TELEMETRY -->
           <div class="module screws">
             <div class="module-header">
               <span class="module-label">
@@ -418,19 +493,19 @@
             </div>
           </div>
 
-          <!-- MODULE C: MMM-DAD-JOKES MAGICMIRROR -->
+          <!-- MODULE 5: RASPBERRY PI SMART MIRROR (MMM-DAD-JOKES) -->
           <div class="module screws">
             <div class="module-header">
               <span class="module-label">
                 <span class="led led--mint" aria-hidden="true"></span>
-                MMM-DAD-JOKES // MAGICMIRROR²
+                PI SMART MIRROR // MMM-DAD-JOKES
               </span>
               <a href="https://github.com/echang15/MMM-Dad-Jokes" target="_blank" rel="noopener noreferrer" class="module-code">★ 23 · 12 FORKS ↗</a>
             </div>
 
             <div class="oled-screen mirror-frame">
               <div class="mirror-top">
-                <span>MAGICMIRROR² MODULE</span>
+                <span>RASPBERRY PI · MAGICMIRROR²</span>
                 <span id="mirror-clock">--:--</span>
               </div>
               <p class="mirror-joke" id="mirror-joke-text"></p>
@@ -446,7 +521,7 @@
             </div>
           </div>
 
-          <!-- MODULE D: MERRITT BREW HOUSE ON TAP + ARENA -->
+          <!-- MODULE 6: MERRITT BREW HOUSE ON TAP -->
           <div class="module screws">
             <div class="module-header">
               <span class="module-label">
@@ -460,7 +535,7 @@
 
             <div class="mini-links-row">
               <a href="https://github.com/echang15/cs2-dash" target="_blank" rel="noopener noreferrer" class="hw-btn hw-btn--sm">CS2 STADIUM DASH ↗</a>
-              <a href="https://github.com/echang15/knights-hockey" target="_blank" rel="noopener noreferrer" class="hw-btn hw-btn--sm">KNIGHTS HOCKEY ↗</a>
+              <a href="https://echang15.github.io/ud_talk/" target="_blank" rel="noopener noreferrer" class="hw-btn hw-btn--sm">UD CAREER TALK ↗</a>
               <a href="https://echang15.github.io/autobio/" target="_blank" rel="noopener noreferrer" class="hw-btn hw-btn--sm">AUTOBIOGRAPHY ↗</a>
             </div>
           </div>
