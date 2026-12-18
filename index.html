@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eric Chang — Technical Enablement Expert, Inventor &amp; Interactive Builder</title>
+  <meta name="description" content="Interactive retro-modern portfolio of Eric Chang (echang15): Technical Enablement Expert at Barclays, 20+ patent filings (11 granted), playable GitHub Pages arcade games, sim racing telemetry, guitars, and more.">
+  <meta property="og:title" content="Eric Chang — EC-82 Interactive Portfolio">
+  <meta property="og:description" content="Technical Enablement Expert at Barclays, 20+ patent filings, playable 8-bit browser games, sim racing telemetry, guitars, and interactive synth console.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141517'/%3E%3Crect x='4' y='4' width='56' height='56' rx='10' fill='none' stroke='%23f59e0b' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%2322c55e'/%3E%3Ctext x='32' y='44' font-family='monospace' font-size='24' font-weight='700' text-anchor='middle' fill='%23f2efe9'%3EEC%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- TOP HARDWARE RACK BAR -->
+  <header class="rack-header">
+    <div class="container rack-header-inner">
+      <a href="#top" class="rack-brand" id="brand-home">
+        <span class="led led--mint" aria-hidden="true"></span>
+        <span>EC-82</span>
+        <span class="brand-serial">// ERIC CHANG</span>
+      </a>
+
+      <nav class="rack-nav" aria-label="Primary sections">
+        <a href="#career" class="rack-nav-link"><span class="rack-nav-num">01</span> Career</a>
+        <a href="#repos" class="rack-nav-link"><span class="rack-nav-num">02</span> Cartridges</a>
+        <a href="#playground" class="rack-nav-link"><span class="rack-nav-num">03</span> Off Clock</a>
+        <a href="https://www.linkedin.com/in/echang15/" target="_blank" rel="noopener noreferrer" class="rack-nav-link"><span class="rack-nav-num">in</span> LinkedIn</a>
+      </nav>
+
+      <div class="rack-controls">
+        <button type="button" class="hw-btn hw-btn--sm" id="btn-audio-toggle" aria-pressed="false" title="Toggle Web Audio sound effects">
+          <span class="led led--mint" id="audio-led" aria-hidden="true"></span>
+          <span id="audio-label">SFX ON</span>
+        </button>
+        <button type="button" class="hw-btn hw-btn--sm" id="btn-theme-toggle" title="Switch Dark Studio / Cream Daylight chassis">
+          <span id="theme-label">DARK</span>
+        </button>
+        <button type="button" class="hw-btn hw-btn--sm" id="btn-palette-open" title="Open Command Palette">
+          <span>CMD</span>
+          <span class="kbd-hint">⌘K</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO SECTION: IDENTITY + INTERACTIVE EC-82 SYNTH PATCHBAY -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <!-- Left: Identity & Tactile Action Deck -->
+          <div class="hero-identity">
+            <div>
+              <div class="hero-top-row">
+                <div class="hero-avatar-frame">
+                  <img
+                    class="hero-avatar"
+                    src="https://avatars.githubusercontent.com/u/15504383?v=4"
+                    alt="Eric Chang portrait"
+                    width="68"
+                    height="68"
+                  >
+                </div>
+                <div class="hero-meta-stack">
+                  <span class="hero-eyebrow">Technical Enablement Expert @ Barclays</span>
+                  <span class="hero-origin">Born in NJ · Raised in Delaware · UD ’04 Blue Hen</span>
+                </div>
+              </div>
+
+              <h1 class="hero-title" style="margin-top: 22px;">Eric Chang.</h1>
+              <p class="hero-subtitle">
+                Prolific inventor, engineering leader, and relentless builder of playful, interactive things.
+              </p>
+              <p class="hero-bio">
+                Today I run the Global Expert Engineer Programme and drive <strong>AI adoption for 20,000+ engineers</strong> at Barclays, following 17 years and <strong>20+ patent filings (11 granted)</strong> at JPMorganChase. Off the clock, I build sim-racing telemetry rigs, 8-bit browser games, smart-home hacks, and collect pointy guitars.
+              </p>
+            </div>
+
+            <div class="hero-actions">
+              <a
+                href="https://www.linkedin.com/in/echang15/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hw-btn hw-btn--primary"
+                id="btn-hero-linkedin"
+              >
+                LINKEDIN PROFILE ↗
+              </a>
+              <a
+                href="https://github.com/echang15"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hw-btn"
+                id="btn-hero-github"
+              >
+                GITHUB @ECHANG15 ↗
+              </a>
+              <a href="#repos" class="hw-btn hw-btn--amber" id="btn-hero-arcade">
+                ▶ PLAY ARCADE REPOS
+              </a>
+              <button type="button" class="hw-btn" id="btn-open-terminal">
+                &gt;_ TERMINAL <span class="kbd-hint">`</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: EC-82 Interactive Synth & Oscilloscope -->
+          <div class="module screws synth-console" aria-label="Interactive EC-82 Web Audio Synthesizer">
+            <div class="module-header">
+              <span class="module-label">
+                <span class="led led--amber" aria-hidden="true"></span>
+                EC-82 POCKET SYNTH
+              </span>
+              <span class="module-code">PLAY KEYS A–K OR TAP</span>
+            </div>
+
+            <div class="oled-screen has-scanlines scope-wrap">
+              <canvas id="synth-scope" aria-hidden="true"></canvas>
+              <div class="scope-hud">
+                <span id="scope-wave">8-BIT SQR</span>
+                <span class="scope-note" id="scope-note">READY</span>
+              </div>
+              <div class="scope-hud">
+                <span>WEB AUDIO DSP</span>
+                <span>44.1kHz MONO</span>
+              </div>
+            </div>
+
+            <div class="synth-controls-row">
+              <div class="wave-switch" role="group" aria-label="Oscillator waveform">
+                <button type="button" class="wave-btn is-active" data-wave="square" id="wave-square">8-BIT SQR</button>
+                <button type="button" class="wave-btn" data-wave="sawtooth" id="wave-saw">SHRED SAW</button>
+                <button type="button" class="wave-btn" data-wave="triangle" id="wave-tri">WARM TRI</button>
+              </div>
+
+              <div class="knob-group">
+                <div class="knob-control">
+                  <div class="knob-dial" id="knob-cutoff" role="slider" tabindex="0" aria-label="Filter cutoff frequency"></div>
+                  <div class="knob-meta">
+                    <span class="knob-label">Cutoff</span>
+                    <span class="knob-val" id="val-cutoff">2.6kHz</span>
+                  </div>
+                </div>
+                <div class="knob-control">
+                  <div class="knob-dial" id="knob-drive" role="slider" tabindex="0" aria-label="Overdrive amount"></div>
+                  <div class="knob-meta">
+                    <span class="knob-label">Drive</span>
+                    <span class="knob-val" id="val-drive">35%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="synth-keys" id="synth-keys"></div>
+
+            <div class="synth-footer">
+              <span>DRAG KNOBS TO SHAPE TONE</span>
+              <button type="button" class="hw-btn hw-btn--sm" id="btn-play-riff">▶ AUTO RIFF</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hardware Telemetry Counters -->
+        <div class="stat-strip" aria-label="Career and GitHub highlights">
+          <div class="stat-unit">
+            <span class="stat-value stat-value--amber">20+</span>
+            <span class="stat-label">Patent Filings</span>
+            <span class="stat-sub">11 granted · Prolific Inventor</span>
+          </div>
+          <div class="stat-unit">
+            <span class="stat-value stat-value--vermilion">20k+</span>
+            <span class="stat-label">Engineers Enabled</span>
+            <span class="stat-sub">AI adoption &amp; modernisation</span>
+          </div>
+          <div class="stat-unit">
+            <span class="stat-value" id="stat-repos">33</span>
+            <span class="stat-label">Public Repos</span>
+            <span class="stat-sub">Synced live via GitHub API</span>
+          </div>
+          <div class="stat-unit">
+            <span class="stat-value stat-value--mint" id="stat-live">11</span>
+            <span class="stat-label">Live Web Apps</span>
+            <span class="stat-sub">Playable right in this page</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: CAREER & LINKEDIN SIGNAL PATH -->
+    <section class="section" id="career">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-tag">01 // Career &amp; LinkedIn Signal Path</div>
+            <h2 class="section-title">20+ Years of Reinventing the Rig</h2>
+          </div>
+          <p class="section-desc">
+            Select a channel to inspect every chapter from University of Delaware to leading global technical enablement at Barclays.
+          </p>
+        </div>
+
+        <div class="career-grid">
+          <!-- Interactive 4-Channel Career Deck -->
+          <div class="module screws">
+            <div class="module-header">
+              <span class="module-label">
+                <span class="led led--amber" aria-hidden="true"></span>
+                CAREER CHANNEL SELECTOR
+              </span>
+              <span class="module-code">2000 → PRESENT</span>
+            </div>
+
+            <div class="channel-selector" id="channel-selector" role="tablist" aria-label="Career timeline channels"></div>
+            <div class="career-stage" id="career-stage" role="tabpanel"></div>
+          </div>
+
+          <!-- LinkedIn Dossier & Unwritten Syllabus -->
+          <div class="dossier-stack">
+            <div class="module linkedin-card">
+              <div class="module-header">
+                <span class="module-label">
+                  <span class="led led--mint" aria-hidden="true"></span>
+                  LINKEDIN DOSSIER
+                </span>
+                <span class="module-code">IN/ECHANG15</span>
+              </div>
+
+              <h3 class="linkedin-headline">Dad, Husband, Geek. Engineering Leader.</h3>
+              <p class="linkedin-summary">
+                Specialized in scaling engineering excellence, developer velocity, and practical AI adoption across massive enterprise organizations — while still shipping hands-on code every week.
+              </p>
+
+              <div class="skill-tags" id="linkedin-skills"></div>
+
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
+                <a
+                  href="https://www.linkedin.com/in/echang15/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="hw-btn hw-btn--primary"
+                  style="flex:1;"
+                  id="btn-dossier-linkedin"
+                >
+                  CONNECT ON LINKEDIN ↗
+                </a>
+                <button
+                  type="button"
+                  class="hw-btn"
+                  id="btn-launch-udtalk"
+                  onclick="document.querySelector('[data-title=&quot;The Unwritten Syllabus&quot;]')?.click()"
+                >
+                  UD TALK
+                </button>
+              </div>
+            </div>
+
+            <div class="module syllabus-card">
+              <div class="module-header">
+                <span class="module-label">
+                  <span class="led led--vermilion" aria-hidden="true"></span>
+                  THE UNWRITTEN SYLLABUS
+                </span>
+                <span class="module-code">UD CAREER LECTURE</span>
+              </div>
+
+              <div class="oled-screen has-scanlines syllabus-screen">
+                <div class="syllabus-lesson-title" id="syllabus-num">RULE 01</div>
+                <div class="syllabus-lesson-body" id="syllabus-body"></div>
+              </div>
+
+              <div class="syllabus-controls">
+                <button type="button" class="hw-btn hw-btn--sm" id="btn-prev-lesson">◀ PREV</button>
+                <a href="https://echang15.github.io/ud_talk/" target="_blank" rel="noopener noreferrer" class="rack-nav-link">FULL DECK ↗</a>
+                <button type="button" class="hw-btn hw-btn--sm" id="btn-next-lesson">NEXT ▶</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: INTERACTIVE ARCADE & GITHUB CARTRIDGE BAY -->
+    <section class="section" id="repos">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-tag">02 // Live GitHub Cartridge Bay</div>
+            <h2 class="section-title">Repos, Tools &amp; Playable Arcade Builds</h2>
+          </div>
+          <p class="section-desc">
+            Filter by discipline, search across repos, or hit <strong>▶ LAUNCH</strong> on any GitHub Pages cartridge to play it live inside the CRT deck.
+          </p>
+        </div>
+
+        <div class="repo-toolbar">
+          <div class="filter-bank" role="group" aria-label="Filter repositories">
+            <button type="button" class="filter-key is-active" data-cat="all" id="filter-all">
+              <span class="led" aria-hidden="true"></span> ALL
+            </button>
+            <button type="button" class="filter-key" data-cat="live" id="filter-live">
+              <span class="led" aria-hidden="true"></span> PLAYABLE LIVE
+            </button>
+            <button type="button" class="filter-key" data-cat="games" id="filter-games">
+              <span class="led" aria-hidden="true"></span> GAMES
+            </button>
+            <button type="button" class="filter-key" data-cat="sim" id="filter-sim">
+              <span class="led" aria-hidden="true"></span> SIM &amp; IOT
+            </button>
+            <button type="button" class="filter-key" data-cat="talks" id="filter-talks">
+              <span class="led" aria-hidden="true"></span> TALKS &amp; STORY
+            </button>
+            <button type="button" class="filter-key" data-cat="web" id="filter-web">
+              <span class="led" aria-hidden="true"></span> WEB &amp; GEAR
+            </button>
+          </div>
+
+          <div class="repo-search-wrap">
+            <input
+              type="search"
+              id="repo-search"
+              class="hw-input"
+              placeholder="Search repos (simhub, disc golf, guitar)..."
+              aria-label="Search GitHub repositories"
+            >
+            <button type="button" class="hw-btn hw-btn--sm" id="btn-sort-repos">SORT: FEATURED</button>
+          </div>
+        </div>
+
+        <div class="repo-sync-bar">
+          <span class="repo-sync-status">
+            <span class="led led--amber" id="github-sync-led" aria-hidden="true"></span>
+            <span id="github-sync-text">SYNCING LIVE TELEMETRY FROM GITHUB API...</span>
+          </span>
+          <span id="repo-count-label">SHOWING CARTRIDGES</span>
+        </div>
+
+        <div class="repo-grid" id="repo-grid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: OFF THE CLOCK — INTERACTIVE INTERESTS PLAYGROUND -->
+    <section class="section" id="playground">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-tag">03 // Off The Clock — Hardware Rack</div>
+            <h2 class="section-title">Interests You Can Actually Play With</h2>
+          </div>
+          <p class="section-desc">
+            Every rack unit below is inspired by a real obsession and repo — strum a power chord, bounce the sim-rig rev limiter, pull a live dad joke, or pour a tap.
+          </p>
+        </div>
+
+        <div class="playground-grid">
+          <!-- MODULE A: GUITAR SHRED RACK -->
+          <div class="module screws">
+            <div class="module-header">
+              <span class="module-label">
+                <span class="led led--vermilion" aria-hidden="true"></span>
+                SHRED RACK // GUITARS
+              </span>
+              <a href="https://echang15.github.io/guitars/" target="_blank" rel="noopener noreferrer" class="module-code">FULL ARCHIVE ↗</a>
+            </div>
+
+            <div class="guitar-selector" id="guitar-chips"></div>
+
+            <div class="oled-screen has-scanlines guitar-spec-bar">
+              <div>
+                <div class="guitar-spec-name" id="guitar-spec-name">Jackson Custom Shop Soloist</div>
+                <div class="guitar-spec-note" id="guitar-spec-note">Pointy headstocks &amp; Floyd Roses</div>
+              </div>
+              <span class="module-code">CH-OD</span>
+            </div>
+
+            <div class="chord-pads" id="chord-pads" aria-label="Playable guitar power chords"></div>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+              <button type="button" class="hw-btn hw-btn--sm" id="btn-overdrive-toggle" aria-pressed="false">AMP: HIGH-GAIN OD</button>
+              <span class="module-code">TAP PADS FOR POWER CHORDS</span>
+            </div>
+          </div>
+
+          <!-- MODULE B: RACE HUB TELEMETRY -->
+          <div class="module screws">
+            <div class="module-header">
+              <span class="module-label">
+                <span class="led led--amber" aria-hidden="true"></span>
+                RACE HUB // SIM TELEMETRY
+              </span>
+              <a href="https://github.com/echang15/Race-hub" target="_blank" rel="noopener noreferrer" class="module-code">SIMHUB + WLED ↗</a>
+            </div>
+
+            <div class="shift-lights" id="shift-lights" aria-label="RPM shift indicator lights"></div>
+
+            <div class="oled-screen has-scanlines telemetry-readout">
+              <div class="telemetry-metric">
+                <span class="telemetry-label">Engine RPM</span>
+                <span class="telemetry-val" id="race-rpm">1,400</span>
+              </div>
+              <div class="gear-box">
+                <span class="telemetry-label">GEAR</span>
+                <span class="gear-num" id="race-gear">1</span>
+              </div>
+              <div class="telemetry-metric telemetry-metric--right">
+                <span class="telemetry-label">Speed (MPH)</span>
+                <span class="telemetry-val" id="race-mph">0</span>
+              </div>
+            </div>
+
+            <div class="race-controls">
+              <button type="button" class="hw-btn hw-btn--primary" id="btn-throttle">HOLD THROTTLE</button>
+              <button type="button" class="hw-btn" id="btn-downshift">▼ DOWN</button>
+              <button type="button" class="hw-btn hw-btn--amber" id="btn-upshift">▲ UP</button>
+            </div>
+          </div>
+
+          <!-- MODULE C: MMM-DAD-JOKES MAGICMIRROR -->
+          <div class="module screws">
+            <div class="module-header">
+              <span class="module-label">
+                <span class="led led--mint" aria-hidden="true"></span>
+                MMM-DAD-JOKES // MAGICMIRROR²
+              </span>
+              <a href="https://github.com/echang15/MMM-Dad-Jokes" target="_blank" rel="noopener noreferrer" class="module-code">★ 23 · 12 FORKS ↗</a>
+            </div>
+
+            <div class="oled-screen mirror-frame">
+              <div class="mirror-top">
+                <span>MAGICMIRROR² MODULE</span>
+                <span id="mirror-clock">--:--</span>
+              </div>
+              <p class="mirror-joke" id="mirror-joke-text"></p>
+              <div class="mirror-top">
+                <span id="mirror-joke-source">CACHED // MMM-DAD-JOKES</span>
+                <span>AUTO-FADE 4s</span>
+              </div>
+            </div>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+              <button type="button" class="hw-btn hw-btn--amber" id="btn-new-joke">PULL LIVE DAD JOKE</button>
+              <span class="module-code">POWERED BY ICANHAZDADJOKE</span>
+            </div>
+          </div>
+
+          <!-- MODULE D: MERRITT BREW HOUSE ON TAP + ARENA -->
+          <div class="module screws">
+            <div class="module-header">
+              <span class="module-label">
+                <span class="led led--amber" aria-hidden="true"></span>
+                MERRITT BREW HOUSE // ON TAP
+              </span>
+              <a href="https://echang15.github.io/ontap/" target="_blank" rel="noopener noreferrer" class="module-code">LIVE TAP LIST ↗</a>
+            </div>
+
+            <div class="tap-list" id="tap-list"></div>
+
+            <div class="mini-links-row">
+              <a href="https://github.com/echang15/cs2-dash" target="_blank" rel="noopener noreferrer" class="hw-btn hw-btn--sm">CS2 STADIUM DASH ↗</a>
+              <a href="https://github.com/echang15/knights-hockey" target="_blank" rel="noopener noreferrer" class="hw-btn hw-btn--sm">KNIGHTS HOCKEY ↗</a>
+              <a href="https://echang15.github.io/autobio/" target="_blank" rel="noopener noreferrer" class="hw-btn hw-btn--sm">AUTOBIOGRAPHY ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <div class="footer-title">EC-82 // ERIC CHANG · BUILT FOR GITHUB PAGES</div>
+        <div class="footer-sub">Zero build step · Pure HTML, CSS, Vanilla JS &amp; Web Audio · Try pressing ⌘K, ` (backtick), or the Konami Code.</div>
+      </div>
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/echang15/" target="_blank" rel="noopener noreferrer" class="hw-btn hw-btn--sm hw-btn--primary">LinkedIn ↗</a>
+        <a href="https://github.com/echang15" target="_blank" rel="noopener noreferrer" class="hw-btn hw-btn--sm">GitHub ↗</a>
+        <a href="https://echang15.github.io/ud_talk/" target="_blank" rel="noopener noreferrer" class="hw-btn hw-btn--sm">UD Talk ↗</a>
+        <a href="https://echang15.github.io/guitars/" target="_blank" rel="noopener noreferrer" class="hw-btn hw-btn--sm">Guitars ↗</a>
+        <a href="https://echang15.github.io/autobio/" target="_blank" rel="noopener noreferrer" class="hw-btn hw-btn--sm">Autobio ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL 1: LIVE ARCADE CRT VIEWER -->
+  <div class="modal-backdrop" id="arcade-backdrop" role="dialog" aria-modal="true" aria-labelledby="arcade-modal-title">
+    <div class="arcade-modal">
+      <div class="modal-topbar">
+        <div class="modal-title-group">
+          <span class="led led--mint" aria-hidden="true"></span>
+          <span id="arcade-modal-title">LIVE CARTRIDGE</span>
+        </div>
+        <div class="modal-actions">
+          <a href="#" target="_blank" rel="noopener noreferrer" class="hw-btn hw-btn--sm" id="arcade-external-link">OPEN FULL TAB ↗</a>
+          <button type="button" class="hw-btn hw-btn--sm hw-btn--primary" id="btn-close-arcade">EJECT [ESC]</button>
+        </div>
+      </div>
+      <iframe id="arcade-iframe" class="arcade-frame" title="Live GitHub Pages project preview" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
+    </div>
+  </div>
+
+  <!-- MODAL 2: COMMAND PALETTE (⌘K) -->
+  <div class="modal-backdrop" id="palette-backdrop" role="dialog" aria-modal="true" aria-label="Command Palette">
+    <div class="palette-box">
+      <div class="palette-input-row">
+        <span class="led led--amber" aria-hidden="true"></span>
+        <input type="text" id="palette-input" class="palette-input" placeholder="Type a command, game, or section..." autocomplete="off">
+        <span class="kbd-hint">ESC</span>
+      </div>
+      <div class="palette-list" id="palette-list"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: INTERACTIVE TERMINAL -->
+  <div class="modal-backdrop" id="terminal-backdrop" role="dialog" aria-modal="true" aria-label="Interactive Terminal">
+    <div class="terminal-modal">
+      <div class="modal-topbar">
+        <div class="modal-title-group">
+          <span class="led led--mint" aria-hidden="true"></span>
+          <span>EC-82 // INTERACTIVE SHELL</span>
+        </div>
+        <button type="button" class="hw-btn hw-btn--sm" id="btn-close-terminal">EXIT [ESC]</button>
+      </div>
+      <div class="terminal-output" id="terminal-output"></div>
+      <div class="terminal-input-row">
+        <span class="terminal-prompt">eric@ec82:~$</span>
+        <input type="text" id="terminal-input" class="terminal-input" placeholder="help, whoami, play thwack, guitars, taps..." autocomplete="off">
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="ec-toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

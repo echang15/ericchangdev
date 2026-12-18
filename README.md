@@ -1,0 +1,22 @@
+# EC-82 // Eric Chang — Interactive GitHub Pages Portfolio
+
+A retro-modern, tactile hardware portfolio built for GitHub Pages with **zero build step** (pure HTML, CSS, Vanilla JavaScript, and Web Audio API).
+
+## Highlights
+
+- **EC-82 Pocket Synth & Live Oscilloscope**: Playable 8-key synthesizer (`A`–`K` or tap/click) with switchable waveforms (`8-BIT SQR`, `SHRED SAW`, `WARM TRI`), draggable rotary Cutoff & Drive knobs, Auto Riff demo, and real-time Canvas waveform scope.
+- **Career & LinkedIn Signal Path**: 4-channel interactive selector spanning University of Delaware (`'04`), Top Line Express, JPMorganChase (17 years · 20+ patent filings, 11 granted), and Barclays (Technical Enablement Expert · AI adoption for 20k+ engineers), paired with *The Unwritten Syllabus* rule deck and direct LinkedIn link (`linkedin.com/in/echang15`).
+- **Live GitHub Cartridge Bay**: Auto-syncs public repository stats from the GitHub API with offline-safe fallback, category filters, instant search, sort toggles, and an in-page **Arcade CRT Modal** to launch Eric's live GitHub Pages games and apps directly on the page.
+- **Off The Clock Interactive Rack**:
+  - **Shred Rack**: Guitar showcase + playable high-gain/clean power-chord amp pads.
+  - **Race Hub**: Sim-racing tachometer with 12-LED shift light bar, manual upshift/downshift paddles, throttle rev limiter, and synthesized engine audio.
+  - **MMM-Dad-Jokes**: Live MagicMirror²-style widget powered by `icanhazdadjoke.com`.
+  - **Merritt Brew House**: Interactive 3-tap kegerator pour list + quick links to CS2 Stadium Dash, Knights Hockey, and Autobiography.
+- **Command Palette (`⌘K`)**, **Interactive Terminal (`` ` ``)**, **Dark / Cream Studio Chassis Toggle**, and a **Konami Code** easter egg.
+
+## Deploying on GitHub Pages
+
+1. Push this repository to `main` on `echang15/ericchangdev`.
+2. Open **Settings → Pages** in GitHub.
+3. Under **Build and deployment**, set **Source** to **Deploy from a branch**, pick `main` and `/ (root)`, and click **Save**.
+4. Your site will be live at `https://echang15.github.io/ericchangdev/` (or your custom domain such as `ericchang.dev` if configured under Custom Domain).
