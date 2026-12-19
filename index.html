@@ -4,15 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Eric Chang — Technical Enablement Expert, Inventor &amp; Interactive Builder</title>
-  <meta name="description" content="Interactive retro-modern portfolio of Eric Chang (echang15): Technical Enablement Expert at Barclays, 13 patents, playable GitHub Pages arcade games, smart home builds, ice hockey, sim racing telemetry, and guitars.">
+  <meta name="description" content="Interactive retro-modern portfolio of Eric Chang (echang15): Technical Enablement Expert at Barclays, 13 patents, playable GitHub Pages arcade games, smart home builds, ice hockey, woodworking, cooking, wedding photography, sim racing, and guitars.">
   <meta property="og:title" content="Eric Chang — EC-82 Interactive Portfolio">
-  <meta property="og:description" content="Technical Enablement Expert at Barclays, 13 patents, playable 8-bit browser games, smart home lab, ice hockey, sim racing telemetry, guitars, and interactive synth console.">
+  <meta property="og:description" content="Technical Enablement Expert at Barclays, 13 patents, playable 8-bit browser games, smart home lab, ice hockey, woodworking, cooking, sim racing telemetry, guitars, and interactive synth console.">
   <meta property="og:type" content="website">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141517'/%3E%3Crect x='4' y='4' width='56' height='56' rx='10' fill='none' stroke='%23f59e0b' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%2322c55e'/%3E%3Ctext x='32' y='44' font-family='monospace' font-size='24' font-weight='700' text-anchor='middle' fill='%23f2efe9'%3EEC%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="stylesheet" href="css/style.css?v=4">
 </head>
 <body>
   <!-- TOP HARDWARE RACK BAR -->
@@ -76,7 +76,7 @@
                 Prolific inventor, engineering leader, and relentless builder of playful, interactive things.
               </p>
               <p class="hero-bio">
-                Today I run the Global Expert Engineer Programme and drive <strong>AI adoption for 20,000+ engineers</strong> at Barclays, following 17 years and <strong>13 patents</strong> at JPMorganChase. Off the clock: <strong>smart home tinkering</strong> (Home Assistant, custom ESP32 chips, WLED setups, Raspberry Pi smart mirrors), <strong>ice hockey</strong>, <strong>guitar</strong>, sim racing, <strong>retired pro wedding photographer (50+ weddings)</strong>, and <strong>former sponsored video game player</strong>.
+                Today I run the Global Expert Engineer Programme and drive <strong>AI adoption for 20,000+ engineers</strong> at Barclays, following 17 years and <strong>13 patents</strong> at JPMorganChase. Off the clock: <strong>smart home tinkering</strong> (Home Assistant, custom ESP32 chips, WLED setups, Raspberry Pi smart mirrors), <strong>ice hockey</strong>, <strong>guitar</strong>, <strong>woodworking</strong>, <strong>cooking</strong>, sim racing, <strong>retired pro wedding photographer (50+ weddings)</strong>, and <strong>former sponsored video game player</strong>.
               </p>
             </div>
 
@@ -352,7 +352,7 @@
             <h2 class="section-title">Hobbies You Can Actually Play With</h2>
           </div>
           <p class="section-desc">
-            Every rack unit reflects a real obsession — smart home builds (Home Assistant, ESP32, WLED, Pi smart mirrors), ice hockey, guitar, sim racing, and my former sponsored gamer days.
+            Every rack unit reflects a real obsession — smart home builds (Home Assistant, ESP32, WLED, Pi smart mirrors), ice hockey, guitar, woodworking, cooking, sim racing, retired pro wedding photography, and my former sponsored gamer days.
           </p>
         </div>
 
@@ -545,7 +545,76 @@
             </div>
           </div>
 
-          <!-- MODULE 7 (PANORAMIC): RETIRED PRO WEDDING PHOTOGRAPHER -->
+          <!-- MODULE 7: CRAFT BENCH // WOODWORKING -->
+          <div class="module screws">
+            <div class="module-header">
+              <span class="module-label">
+                <span class="led led--amber" aria-hidden="true"></span>
+                CRAFT BENCH // WOODWORKING
+              </span>
+              <span class="module-code">HARDWOOD &amp; JOINERY</span>
+            </div>
+
+            <div class="guitar-selector" id="wood-chips" role="group" aria-label="Hardwood species selector"></div>
+
+            <div class="oled-screen has-scanlines craft-screen">
+              <div class="wood-swatch-row">
+                <div class="wood-swatch" id="wood-swatch" aria-hidden="true"></div>
+                <div>
+                  <div class="guitar-spec-name" id="wood-name">American Black Walnut</div>
+                  <div class="guitar-spec-note" id="wood-grain">Chocolate heartwood · Straight to figured grain</div>
+                </div>
+              </div>
+              <div class="craft-metrics">
+                <span id="wood-joinery">Dovetails · Rubio Monocoat oil</span>
+                <span id="wood-janka">1,010 lbf</span>
+              </div>
+            </div>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+              <button type="button" class="hw-btn hw-btn--amber" id="btn-wood-tap">TAP MALLET (SOUND CHECK)</button>
+              <span class="module-code">MEASURE TWICE · CUT ONCE</span>
+            </div>
+          </div>
+
+          <!-- MODULE 8: HEAT & BLADE // COOKING -->
+          <div class="module screws">
+            <div class="module-header">
+              <span class="module-label">
+                <span class="led led--vermilion" aria-hidden="true"></span>
+                HEAT &amp; BLADE // COOKING
+              </span>
+              <span class="module-code">CAST IRON · SMOKE · WOK</span>
+            </div>
+
+            <div class="guitar-selector" id="cook-chips" role="group" aria-label="Cooking technique selector"></div>
+
+            <div class="oled-screen has-scanlines craft-screen">
+              <div>
+                <div class="guitar-spec-name" id="cook-title">High-Heat Cast Iron Sear</div>
+                <p class="arena-note" id="cook-note" style="margin-top:4px;">
+                  Ripping-hot cast iron, butter baste with garlic &amp; thyme — locking in a deep Maillard crust.
+                </p>
+              </div>
+              <div class="cook-temps">
+                <div>
+                  <div class="arena-stat-label">Pan / Pit Temp</div>
+                  <div class="cook-temp-val" id="cook-surface">500°F</div>
+                </div>
+                <div style="text-align:right;">
+                  <div class="arena-stat-label">Target Probe</div>
+                  <div class="cook-temp-val" id="cook-target">132°F</div>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+              <button type="button" class="hw-btn hw-btn--primary" id="btn-cook-sizzle">DROP ON THE HEAT (SIZZLE)</button>
+              <span class="module-code">MISE EN PLACE READY</span>
+            </div>
+          </div>
+
+          <!-- MODULE 9 (PANORAMIC): RETIRED PRO WEDDING PHOTOGRAPHER -->
           <div class="module screws module--wide">
             <div class="module-header">
               <span class="module-label">
@@ -666,8 +735,8 @@
   <!-- TOAST -->
   <div class="toast" id="ec-toast" role="status" aria-live="polite"></div>
 
-  <script src="js/data.js?v=3"></script>
-  <script src="js/audio.js?v=3"></script>
-  <script src="js/app.js?v=3"></script>
+  <script src="js/data.js?v=4"></script>
+  <script src="js/audio.js?v=4"></script>
+  <script src="js/app.js?v=4"></script>
 </body>
 </html>

@@ -13,7 +13,7 @@ window.EC_DATA = {
     github: 'https://github.com/echang15',
     origin: 'Born in NJ · Raised in Delaware · UD ’04 Blue Hen',
     headline: 'Technical Enablement Expert · Prolific Inventor · Builder of Interactive Things',
-    bio: 'Driving AI adoption and engineering modernisation for 20,000+ engineers at Barclays after 17 years and 13 patents at JPMorganChase. Off the clock: smart home builds (Home Assistant, ESP32, WLED, Raspberry Pi smart mirrors), ice hockey, guitar, sim racing, retired pro wedding photographer (50+ weddings), and former sponsored video game player.'
+    bio: 'Driving AI adoption and engineering modernisation for 20,000+ engineers at Barclays after 17 years and 13 patents at JPMorganChase. Off the clock: smart home builds (Home Assistant, ESP32, WLED, Raspberry Pi smart mirrors), ice hockey, guitar, woodworking, cooking, sim racing, retired pro wedding photographer (50+ weddings), and former sponsored video game player.'
   },
 
   career: [
@@ -454,10 +454,26 @@ window.EC_DATA = {
   hobbies: [
     'Smart Home Lab — running Home Assistant, building custom ESP32 chips, WLED lighting setups, and Raspberry Pi smart mirrors',
     'Wedding Photography — retired pro photographer with 50+ weddings captured across Colorado, ice rinks, wineries, and zoos',
+    'Woodworking — shop builds, hardwood joinery, custom furniture & hands-on craft',
+    'Cooking — high-heat cast iron searing, slow braises, wok cooking & feeding the crew',
     'Ice Hockey — hitting the ice & running the serverless Knights Hockey portal',
     'Guitar — two decades of pointy headstocks, Floyd Roses, and high-gain riffs',
     'Gaming & Esports — former sponsored video game player ($50/mo at UD ’04!) + CS2 5v10 broadcast dashboards',
     'Sim Racing — Automobilista 2 & Assetto Corsa Rally telemetry synced to Home Assistant & WLED'
+  ],
+
+  woodSpecies: [
+    { id: 'walnut', short: 'WALNUT', name: 'American Black Walnut', janka: 1010, swatch: '#5c4033', grain: 'Chocolate heartwood · Straight to figured grain', joinery: 'Dovetails · Rubio Monocoat oil' },
+    { id: 'oak', short: 'WHITE OAK', name: 'Quarter-Sawn White Oak', janka: 1360, swatch: '#a68256', grain: 'Ray fleck figure · Rock-solid shop classic', joinery: 'Mortise & Tenon · Hardwax oil' },
+    { id: 'maple', short: 'HARD MAPLE', name: 'Hard Rock Maple', janka: 1450, swatch: '#d6b687', grain: 'Tight creamy grain · End-grain butcher block king', joinery: 'End-grain glue-up · Mineral oil + wax' },
+    { id: 'cherry', short: 'CHERRY', name: 'American Black Cherry', janka: 950, swatch: '#9c523b', grain: 'Warm amber patina · Darkens beautifully in sunlight', joinery: 'Box joints · Hand-rubbed tung oil' }
+  ],
+
+  cookModes: [
+    { id: 'sear', short: 'CAST IRON', title: 'High-Heat Cast Iron Sear', surface: '500°F', target: '132°F', note: 'Ripping-hot cast iron, butter baste with garlic & thyme — locking in a deep Maillard crust.' },
+    { id: 'smoke', short: 'LOW & SLOW', title: 'Low & Slow Smoke / Braise', surface: '225°F', target: '203°F', note: 'Patience, steady heat, and clean smoke until it probes like warm butter.' },
+    { id: 'wok', short: 'WOK HEI', title: 'Carbon Steel Wok', surface: '650°F', target: 'FAST', note: 'Mise en place locked in, screaming-hot carbon steel, and quick tosses for authentic wok hei.' },
+    { id: 'roast', short: 'ROAST', title: 'High-Heat Roast & Bake', surface: '425°F', target: '165°F', note: 'Crispy golden edges, balanced seasoning, and serving everything hot off the board.' }
   ],
 
   photoFrames: [

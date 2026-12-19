@@ -319,6 +319,62 @@
     });
   }
 
+  function playWoodTap(janka = 1010) {
+    if (!state.enabled) return;
+    const ctx = ensureContext();
+    if (!ctx) return;
+
+    const now = ctx.currentTime;
+    const base = 240 + Math.min(340, (janka / 1500) * 260);
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(base, now);
+    osc.frequency.exponentialRampToValueAtTime(base * 0.42, now + 0.09);
+
+    g.gain.setValueAtTime(0.38, now);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+
+    osc.connect(g);
+    g.connect(state.master);
+    osc.start(now);
+    osc.stop(now + 0.12);
+  }
+
+  function playSizzle() {
+    if (!state.enabled) return;
+    const ctx = ensureContext();
+    if (!ctx) return;
+
+    const now = ctx.currentTime;
+    const dur = 0.55;
+    const len = Math.floor(ctx.sampleRate * dur);
+    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    const ch = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) {
+      const t = i / len;
+      const crackle = Math.random() > 0.94 ? 1.0 : 0.35;
+      ch[i] = (Math.random() * 2 - 1) * crackle * Math.sin(t * Math.PI);
+    }
+
+    const src = ctx.createBufferSource();
+    src.buffer = buf;
+
+    const hp = ctx.createBiquadFilter();
+    hp.type = 'highpass';
+    hp.frequency.setValueAtTime(3400, now);
+
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.001, now);
+    g.gain.linearRampToValueAtTime(0.32, now + 0.05);
+    g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+
+    src.connect(hp);
+    hp.connect(g);
+    g.connect(state.master);
+    src.start(now);
+  }
+
   window.EC_AUDIO = {
     state,
     ensureContext,
@@ -331,6 +387,8 @@
     playFanfare,
     playGoalHorn,
     playShutter,
+    playWoodTap,
+    playSizzle,
     getAnalyser: () => state.analyser,
     setEnabled(val) {
       state.enabled = Boolean(val);

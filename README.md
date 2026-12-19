@@ -14,6 +14,8 @@ A retro-modern, tactile hardware portfolio built for GitHub Pages with **zero bu
   - **Race Hub**: Sim-racing tachometer with 12-LED shift light bar, manual upshift/downshift paddles, throttle rev limiter, and synthesized engine audio.
   - **Pi Smart Mirror (`MMM-Dad-Jokes`)**: Live MagicMirror²-style widget powered by `icanhazdadjoke.com`.
   - **Merritt Brew House**: Interactive 3-tap kegerator pour list linked to `ontap` and the Raspberry Pi touchscreen board (`Merrit-house`).
+  - **Craft Bench (Woodworking)**: Hardwood species & joinery selector (`Walnut`, `White Oak`, `Hard Maple`, `Cherry`) with Janka hardness and synthesized wood mallet tap sound.
+  - **Heat & Blade (Cooking)**: Interactive pan/pit heat & probe controller (`Cast Iron`, `Low & Slow`, `Wok Hei`, `Roast`) with synthesized cast-iron sizzle.
   - **Shutter Deck (Retired Pro Wedding Photographer)**: Panoramic rangefinder viewfinder celebrating 50+ weddings (Colorado, ice rinks, wineries, zoos) with synthesized mechanical SLR shutter audio, strobe flash, and exposure telemetry.
 - **Command Palette (`⌘K`)**, **Interactive Terminal (`` ` ``)**, **Dark / Cream Studio Chassis Toggle**, and a **Konami Code** easter egg.
 

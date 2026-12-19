@@ -1000,6 +1000,89 @@
     renderFrame();
   }
 
+  function initWoodshop() {
+    const chipsWrap = $('#wood-chips');
+    if (!chipsWrap || !DATA.woodSpecies) return;
+    let idx = 0;
+
+    chipsWrap.innerHTML = DATA.woodSpecies
+      .map(
+        (w, i) => `
+      <button type="button" class="guitar-chip ${i === 0 ? 'is-active' : ''}" data-wood="${i}">${w.short}</button>
+    `
+      )
+      .join('');
+
+    const renderWood = () => {
+      const w = DATA.woodSpecies[idx];
+      $('#wood-swatch').style.background = w.swatch;
+      $('#wood-name').textContent = w.name;
+      $('#wood-grain').textContent = w.grain;
+      $('#wood-joinery').textContent = w.joinery;
+      $('#wood-janka').textContent = `${w.janka.toLocaleString()} lbf Janka`;
+      chipsWrap.querySelectorAll('[data-wood]').forEach((b) => {
+        b.classList.toggle('is-active', Number(b.dataset.wood) === idx);
+      });
+    };
+
+    chipsWrap.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-wood]');
+      if (!btn) return;
+      idx = Number(btn.dataset.wood);
+      if (typeof AUDIO.playWoodTap === 'function') AUDIO.playWoodTap(DATA.woodSpecies[idx].janka);
+      renderWood();
+    });
+
+    $('#btn-wood-tap').addEventListener('click', () => {
+      const w = DATA.woodSpecies[idx];
+      if (typeof AUDIO.playWoodTap === 'function') AUDIO.playWoodTap(w.janka);
+      showToast(`🪵 Solid ${w.name} (${w.janka.toLocaleString()} lbf Janka) — ready for the bench!`);
+    });
+
+    renderWood();
+  }
+
+  function initKitchen() {
+    const chipsWrap = $('#cook-chips');
+    if (!chipsWrap || !DATA.cookModes) return;
+    let idx = 0;
+
+    chipsWrap.innerHTML = DATA.cookModes
+      .map(
+        (c, i) => `
+      <button type="button" class="guitar-chip ${i === 0 ? 'is-active' : ''}" data-cook="${i}">${c.short}</button>
+    `
+      )
+      .join('');
+
+    const renderCook = () => {
+      const c = DATA.cookModes[idx];
+      $('#cook-title').textContent = c.title;
+      $('#cook-note').textContent = c.note;
+      $('#cook-surface').textContent = c.surface;
+      $('#cook-target').textContent = c.target;
+      chipsWrap.querySelectorAll('[data-cook]').forEach((b) => {
+        b.classList.toggle('is-active', Number(b.dataset.cook) === idx);
+      });
+    };
+
+    chipsWrap.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-cook]');
+      if (!btn) return;
+      idx = Number(btn.dataset.cook);
+      AUDIO.playClick(680);
+      renderCook();
+    });
+
+    $('#btn-cook-sizzle').addEventListener('click', () => {
+      const c = DATA.cookModes[idx];
+      if (typeof AUDIO.playSizzle === 'function') AUDIO.playSizzle();
+      showToast(`🔥 ${c.title} at ${c.surface} — dinner is underway!`);
+    });
+
+    renderCook();
+  }
+
   /* ------------------------------------------------------------------------
      COMMAND PALETTE (⌘K / Ctrl+K)
      ------------------------------------------------------------------------ */
@@ -1323,6 +1406,8 @@
     initRaceHub();
     initDadJokes();
     initKegerator();
+    initWoodshop();
+    initKitchen();
     initShutterDeck();
     initCommandPalette();
     initTerminal();
