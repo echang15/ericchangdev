@@ -70,230 +70,45 @@
   }
 
   /* ------------------------------------------------------------------------
-     HERO SYNTH DECK, KNOBS & LIVE OSCILLOSCOPE
+     HERO AVATAR MONITOR (TACTILE BEZEL, SUBTLE TILT, CRT TOGGLE & SHRED)
      ------------------------------------------------------------------------ */
-  const SYNTH_NOTES = [
-    { note: 'C4', key: 'a', freq: 261.63 },
-    { note: 'D4', key: 's', freq: 293.66 },
-    { note: 'E4', key: 'd', freq: 329.63 },
-    { note: 'F4', key: 'f', freq: 349.23 },
-    { note: 'G4', key: 'g', freq: 392.0 },
-    { note: 'A4', key: 'h', freq: 440.0 },
-    { note: 'B4', key: 'j', freq: 493.88 },
-    { note: 'C5', key: 'k', freq: 523.25 }
-  ];
+  function initAvatarMonitor() {
+    const bezel = $('#avatar-bezel');
+    const artwork = $('#avatar-artwork');
+    const crtBtn = $('#btn-crt-toggle');
+    const shredBtn = $('#btn-avatar-shred');
+    if (!bezel || !artwork) return;
 
-  function initSynthConsole() {
-    const keyWrap = $('#synth-keys');
-    keyWrap.innerHTML = SYNTH_NOTES.map(
-      (n) => `
-      <button type="button" class="synth-key" data-key="${n.key}" data-freq="${n.freq}" data-note="${n.note}" aria-label="Play note ${n.note}">
-        <span class="synth-key-note">${n.note}</span>
-        <span class="synth-key-bind">${n.key.toUpperCase()}</span>
-      </button>
-    `
-    ).join('');
+    bezel.addEventListener('pointermove', (e) => {
+      const rect = bezel.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      artwork.style.transform = `scale(1.03) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 5).toFixed(2)}deg)`;
+    });
 
-    keyWrap.querySelectorAll('.synth-key').forEach((btn) => {
-      const trigger = () => {
-        const freq = Number(btn.dataset.freq);
-        AUDIO.playNote(freq, 0.42);
-        $('#scope-note').textContent = `${btn.dataset.note} · ${Math.round(freq)}Hz`;
-        btn.classList.add('is-down');
-        setTimeout(() => btn.classList.remove('is-down'), 160);
-      };
-      btn.addEventListener('pointerdown', (e) => {
-        e.preventDefault();
-        trigger();
+    bezel.addEventListener('pointerleave', () => {
+      artwork.style.transform = 'scale(1.01)';
+    });
+
+    if (crtBtn) {
+      crtBtn.addEventListener('click', () => {
+        const on = bezel.classList.toggle('has-scanlines');
+        crtBtn.setAttribute('aria-pressed', String(on));
+        crtBtn.textContent = on ? 'CRT SCANLINES: ON' : 'CRT SCANLINES: OFF';
+        AUDIO.playClick(on ? 780 : 540);
       });
-    });
-
-    // Waveform switcher
-    $$('.wave-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        $$('.wave-btn').forEach((b) => b.classList.remove('is-active'));
-        btn.classList.add('is-active');
-        AUDIO.setWaveform(btn.dataset.wave);
-        AUDIO.playClick(720);
-        $('#scope-wave').textContent = btn.textContent.trim();
-      });
-    });
-
-    // Rotary Knobs (Drag vertically or scroll wheel)
-    bindKnob('#knob-cutoff', '#val-cutoff', {
-      min: 400,
-      max: 6800,
-      value: 2600,
-      step: 160,
-      format: (v) => `${(v / 1000).toFixed(1)}kHz`,
-      onChange: (v) => AUDIO.setCutoff(v)
-    });
-
-    bindKnob('#knob-drive', '#val-drive', {
-      min: 0,
-      max: 100,
-      value: 35,
-      step: 5,
-      format: (v) => `${Math.round(v)}%`,
-      onChange: (v) => AUDIO.setDrive(v)
-    });
-
-    // Demo riff button
-    $('#btn-play-riff').addEventListener('click', () => {
-      const riff = [
-        [261.63, 0],
-        [329.63, 130],
-        [392.0, 260],
-        [523.25, 390],
-        [392.0, 520],
-        [440.0, 650],
-        [523.25, 790]
-      ];
-      riff.forEach(([freq, delay], idx) => {
-        setTimeout(() => {
-          AUDIO.playNote(freq, 0.28);
-          const match = SYNTH_NOTES.find((n) => Math.abs(n.freq - freq) < 1);
-          if (match) {
-            $('#scope-note').textContent = `${match.note} · DEMO`;
-            const keyEl = keyWrap.querySelector(`[data-key="${match.key}"]`);
-            if (keyEl) {
-              keyEl.classList.add('is-down');
-              setTimeout(() => keyEl.classList.remove('is-down'), 120);
-            }
-          }
-          if (idx === riff.length - 1) {
-            setTimeout(() => {
-              $('#scope-note').textContent = 'READY';
-            }, 400);
-          }
-        }, delay);
-      });
-    });
-
-    startOscilloscope();
-  }
-
-  function bindKnob(dialSel, valSel, opts) {
-    const dial = $(dialSel);
-    const valEl = $(valSel);
-    let current = opts.value;
-
-    const render = () => {
-      const ratio = (current - opts.min) / (opts.max - opts.min);
-      const deg = -135 + ratio * 270;
-      dial.style.transform = `rotate(${deg}deg)`;
-      valEl.textContent = opts.format(current);
-      opts.onChange(current);
-    };
-
-    let dragging = false;
-    let startY = 0;
-    let startVal = current;
-
-    dial.addEventListener('pointerdown', (e) => {
-      dragging = true;
-      startY = e.clientY;
-      startVal = current;
-      dial.setPointerCapture(e.pointerId);
-    });
-
-    dial.addEventListener('pointermove', (e) => {
-      if (!dragging) return;
-      const dy = startY - e.clientY;
-      const range = opts.max - opts.min;
-      current = Math.min(opts.max, Math.max(opts.min, startVal + (dy / 110) * range));
-      render();
-    });
-
-    dial.addEventListener('pointerup', () => {
-      dragging = false;
-    });
-
-    dial.addEventListener(
-      'wheel',
-      (e) => {
-        e.preventDefault();
-        const dir = e.deltaY < 0 ? 1 : -1;
-        current = Math.min(opts.max, Math.max(opts.min, current + dir * opts.step));
-        render();
-      },
-      { passive: false }
-    );
-
-    render();
-  }
-
-  function startOscilloscope() {
-    const canvas = $('#synth-scope');
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    let phase = 0;
-
-    function draw() {
-      const rect = canvas.getBoundingClientRect();
-      if (canvas.width !== Math.floor(rect.width) || canvas.height !== Math.floor(rect.height)) {
-        canvas.width = Math.max(1, Math.floor(rect.width));
-        canvas.height = Math.max(1, Math.floor(rect.height));
-      }
-
-      const w = canvas.width;
-      const h = canvas.height;
-      ctx.clearRect(0, 0, w, h);
-
-      // Center phosphor baseline
-      ctx.strokeStyle = 'rgba(52, 211, 153, 0.14)';
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(0, h / 2);
-      ctx.lineTo(w, h / 2);
-      ctx.stroke();
-
-      const analyser = AUDIO.getAnalyser();
-      let hasSignal = false;
-      let buf = null;
-
-      if (analyser) {
-        buf = new Uint8Array(analyser.frequencyBinCount);
-        analyser.getByteTimeDomainData(buf);
-        for (let i = 0; i < buf.length; i += 8) {
-          if (Math.abs(buf[i] - 128) > 2) {
-            hasSignal = true;
-            break;
-          }
-        }
-      }
-
-      ctx.lineWidth = 2.2;
-      ctx.strokeStyle = hasSignal ? '#f59e0b' : '#34d399';
-      ctx.shadowColor = hasSignal ? 'rgba(245, 158, 11, 0.55)' : 'rgba(52, 211, 153, 0.45)';
-      ctx.shadowBlur = 8;
-      ctx.beginPath();
-
-      if (hasSignal && buf) {
-        const slice = w / buf.length;
-        for (let i = 0; i < buf.length; i++) {
-          const v = buf[i] / 128.0;
-          const y = (v * h) / 2;
-          if (i === 0) ctx.moveTo(0, y);
-          else ctx.lineTo(i * slice, y);
-        }
-      } else {
-        phase += 0.035;
-        for (let x = 0; x <= w; x += 3) {
-          const norm = x / w;
-          const env = Math.sin(norm * Math.PI);
-          const y = h / 2 + Math.sin(norm * Math.PI * 6 + phase) * 16 * env + Math.sin(norm * Math.PI * 13 - phase * 1.4) * 5 * env;
-          if (x === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        }
-      }
-
-      ctx.stroke();
-      ctx.shadowBlur = 0;
-      requestAnimationFrame(draw);
     }
 
-    requestAnimationFrame(draw);
+    if (shredBtn) {
+      const riffs = [82.41, 98.0, 110.0, 146.83, 123.47];
+      let riffIdx = 0;
+      shredBtn.addEventListener('click', () => {
+        const root = riffs[riffIdx % riffs.length];
+        riffIdx++;
+        AUDIO.playPowerChord(root);
+        showToast('🎸 Shredding on the ice while Claude Code ships!');
+      });
+    }
   }
 
   /* ------------------------------------------------------------------------
@@ -1416,19 +1231,6 @@
         openTerminal();
         return;
       }
-
-      // Play hero synth keys A-K
-      const lower = e.key.toLowerCase();
-      const synthNote = SYNTH_NOTES.find((n) => n.key === lower);
-      if (synthNote && !e.metaKey && !e.ctrlKey && !e.altKey) {
-        AUDIO.playNote(synthNote.freq, 0.38);
-        $('#scope-note').textContent = `${synthNote.note} · ${Math.round(synthNote.freq)}Hz`;
-        const btn = document.querySelector(`.synth-key[data-key="${lower}"]`);
-        if (btn) {
-          btn.classList.add('is-down');
-          setTimeout(() => btn.classList.remove('is-down'), 140);
-        }
-      }
     });
   }
 
@@ -1437,7 +1239,7 @@
      ------------------------------------------------------------------------ */
   document.addEventListener('DOMContentLoaded', () => {
     initMasterControls();
-    initSynthConsole();
+    initAvatarMonitor();
     initCareerSection();
     initRepoBay();
     initSmartHomeLab();

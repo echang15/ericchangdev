@@ -599,8 +599,42 @@ input {
 }
 
 /* ==========================================================================
-   EC-82 INTERACTIVE SYNTH & OSCILLOSCOPE CONSOLE (HERO RIGHT)
+   EC-82 HERO AVATAR MONITOR FRAME (HERO RIGHT)
    ========================================================================== */
+.avatar-console {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.avatar-bezel {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  background: #0d0f12;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  perspective: 900px;
+}
+
+.avatar-artwork {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.01);
+  transition: transform 0.22s ease-out;
+}
+
+.avatar-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
 .synth-console {
   display: flex;
   flex-direction: column;

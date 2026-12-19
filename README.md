@@ -4,7 +4,7 @@ A retro-modern, tactile hardware portfolio built for GitHub Pages with **zero bu
 
 ## Highlights
 
-- **EC-82 Pocket Synth & Live Oscilloscope**: Playable 8-key synthesizer (`A`–`K` or tap/click) with switchable waveforms (`8-BIT SQR`, `SHRED SAW`, `WARM TRI`), draggable rotary Cutoff & Drive knobs, Auto Riff demo, and real-time Canvas waveform scope.
+- **EC-82 Avatar Monitor**: Custom AI-generated illustration of Eric shredding electric guitar on ice skates beside a floating Claude Code terminal, framed inside a tactile bezel with interactive tilt, CRT scanlines toggle, and shred chord trigger.
 - **Career & LinkedIn Signal Path**: 4-channel interactive selector spanning University of Delaware (`'04`), Top Line Express, JPMorganChase (17 years · 13 total patents), and Barclays (Technical Enablement Expert · AI adoption for 20k+ engineers), paired with *The Unwritten Syllabus* rule deck and direct LinkedIn link (`linkedin.com/in/echang15`).
 - **Live GitHub Cartridge Bay**: Auto-syncs public repository stats from the GitHub API with offline-safe fallback, category filters, instant search, sort toggles, and an in-page **Arcade CRT Modal** to launch Eric's live GitHub Pages games and apps directly on the page.
 - **Off The Clock Interactive Rack**:
