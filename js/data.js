@@ -42,7 +42,7 @@ window.EC_DATA = {
       id: 'jpmc',
       ch: 'CH 03',
       org: 'JPMorganChase',
-      shortOrg: 'JPMC',
+      shortOrg: 'JPMorganChase',
       role: 'Expert Engineer & Prolific Inventor',
       period: '2006 — 2023 (17 yrs)',
       quote: '"Intrapreneurship is a safe way to be an entrepreneur — I reinvented myself every 2–3 years without leaving the building."',
@@ -270,9 +270,9 @@ window.EC_DATA = {
       language: 'HTML',
       stars: 0,
       forks: 0,
-      description: 'Multi-edition leadership crisis simulation (45m / 80m / 3hr) for 20 students practicing BLUF communication, recoverability triage, and owning bad news.',
+      description: 'Interactive briefing dossier and facilitator command hub for a leadership crisis simulation (45m / 80m / 3hr editions) at Bleu Hen Hospitality Group — practicing BLUF, triage, and owning bad news.',
       url: 'https://github.com/echang15/executive-gauntlet',
-      liveUrl: null
+      liveUrl: 'https://echang15.github.io/executive-gauntlet/'
     },
     {
       name: 'hacs-simracing',

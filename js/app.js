@@ -70,13 +70,11 @@
   }
 
   /* ------------------------------------------------------------------------
-     HERO AVATAR MONITOR (TACTILE BEZEL, SUBTLE TILT, CRT TOGGLE & SHRED)
+     HERO AVATAR MONITOR (TACTILE BEZEL & SUBTLE POINTER TILT)
      ------------------------------------------------------------------------ */
   function initAvatarMonitor() {
     const bezel = $('#avatar-bezel');
     const artwork = $('#avatar-artwork');
-    const crtBtn = $('#btn-crt-toggle');
-    const shredBtn = $('#btn-avatar-shred');
     if (!bezel || !artwork) return;
 
     bezel.addEventListener('pointermove', (e) => {
@@ -89,26 +87,6 @@
     bezel.addEventListener('pointerleave', () => {
       artwork.style.transform = 'scale(1.01)';
     });
-
-    if (crtBtn) {
-      crtBtn.addEventListener('click', () => {
-        const on = bezel.classList.toggle('has-scanlines');
-        crtBtn.setAttribute('aria-pressed', String(on));
-        crtBtn.textContent = on ? 'CRT SCANLINES: ON' : 'CRT SCANLINES: OFF';
-        AUDIO.playClick(on ? 780 : 540);
-      });
-    }
-
-    if (shredBtn) {
-      const riffs = [82.41, 98.0, 110.0, 146.83, 123.47];
-      let riffIdx = 0;
-      shredBtn.addEventListener('click', () => {
-        const root = riffs[riffIdx % riffs.length];
-        riffIdx++;
-        AUDIO.playPowerChord(root);
-        showToast('🎸 Juggling guitars, hockey, ESP32s & cast iron!');
-      });
-    }
   }
 
   /* ------------------------------------------------------------------------
@@ -938,7 +916,7 @@
       { title: 'Open LinkedIn Profile', sub: 'linkedin.com/in/echang15', run: () => window.open(DATA.profile.linkedin, '_blank') },
       { title: 'Open GitHub Profile', sub: 'github.com/echang15', run: () => window.open(DATA.profile.github, '_blank') },
       { title: 'Launch Interactive Terminal', sub: 'eric@ec82:~$', run: () => openTerminal() },
-      { title: 'Jump to Career Signal Path', sub: 'Barclays · JPMC · Top Line · UD', run: () => $('#career').scrollIntoView({ behavior: 'smooth' }) },
+      { title: 'Jump to Career Signal Path', sub: 'Barclays · JPMorganChase · Top Line · UD', run: () => $('#career').scrollIntoView({ behavior: 'smooth' }) },
       { title: 'Jump to Cartridge Bay (Repos)', sub: 'Live GitHub Explorer', run: () => $('#repos').scrollIntoView({ behavior: 'smooth' }) },
       { title: 'Jump to Off The Clock Rack', sub: 'Smart Home · Hockey · Guitar · Wedding Photo · Sim', run: () => $('#playground').scrollIntoView({ behavior: 'smooth' }) },
       { title: 'Snap Wedding Shutter Frame', sub: '50+ Weddings · Colorado · Ice Rinks · Wineries · Zoos', run: () => { $('#btn-snap-shutter').scrollIntoView({ behavior: 'smooth', block: 'center' }); $('#btn-snap-shutter').click(); } },
