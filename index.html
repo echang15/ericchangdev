@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=13">
+  <link rel="stylesheet" href="css/style.css?v=14">
 </head>
 <body>
   <!-- TOP HARDWARE RACK BAR -->
@@ -103,9 +103,6 @@
               <a href="#repos" class="hw-btn hw-btn--amber" id="btn-hero-arcade">
                 ▶ PLAY ARCADE REPOS
               </a>
-              <button type="button" class="hw-btn" id="btn-open-terminal">
-                &gt;_ TERMINAL <span class="kbd-hint">`</span>
-              </button>
             </div>
           </div>
 
@@ -631,7 +628,7 @@
     <div class="container footer-inner">
       <div class="footer-left">
         <div class="footer-title">EC-82 // ERIC CHANG · POWERED BY ADHD AND CAFFEINE</div>
-        <div class="footer-sub">Zero build step · Pure HTML, CSS, Vanilla JS &amp; Web Audio · Try pressing ⌘K, ` (backtick), or the Konami Code.</div>
+        <div class="footer-sub">Zero build step · Pure HTML, CSS, Vanilla JS &amp; Web Audio · Try pressing ⌘K or the Konami Code.</div>
       </div>
       <div class="footer-links">
         <a href="https://www.linkedin.com/in/echang15/" target="_blank" rel="noopener noreferrer" class="hw-btn hw-btn--sm hw-btn--primary">LinkedIn ↗</a>
@@ -672,29 +669,11 @@
     </div>
   </div>
 
-  <!-- MODAL 3: INTERACTIVE TERMINAL -->
-  <div class="modal-backdrop" id="terminal-backdrop" role="dialog" aria-modal="true" aria-label="Interactive Terminal">
-    <div class="terminal-modal">
-      <div class="modal-topbar">
-        <div class="modal-title-group">
-          <span class="led led--mint" aria-hidden="true"></span>
-          <span>EC-82 // INTERACTIVE SHELL</span>
-        </div>
-        <button type="button" class="hw-btn hw-btn--sm" id="btn-close-terminal">EXIT [ESC]</button>
-      </div>
-      <div class="terminal-output" id="terminal-output"></div>
-      <div class="terminal-input-row">
-        <span class="terminal-prompt">eric@ec82:~$</span>
-        <input type="text" id="terminal-input" class="terminal-input" placeholder="help, whoami, play mainframe, guitars, taps..." autocomplete="off">
-      </div>
-    </div>
-  </div>
-
   <!-- TOAST -->
   <div class="toast" id="ec-toast" role="status" aria-live="polite"></div>
 
-  <script src="js/data.js?v=20"></script>
-  <script src="js/audio.js?v=20"></script>
-  <script src="js/app.js?v=20"></script>
+  <script src="js/data.js?v=21"></script>
+  <script src="js/audio.js?v=21"></script>
+  <script src="js/app.js?v=21"></script>
 </body>
 </html>

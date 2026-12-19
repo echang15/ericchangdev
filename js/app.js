@@ -903,11 +903,10 @@
     const cmds = [
       { title: 'Open LinkedIn Profile', sub: 'linkedin.com/in/echang15', run: () => window.open(DATA.profile.linkedin, '_blank') },
       { title: 'Open GitHub Profile', sub: 'github.com/echang15', run: () => window.open(DATA.profile.github, '_blank') },
-      { title: 'Launch Interactive Terminal', sub: 'eric@ec82:~$', run: () => openTerminal() },
       { title: 'Jump to Career Signal Path', sub: 'Barclays · JPMorganChase · Top Line · UD', run: () => $('#career').scrollIntoView({ behavior: 'smooth' }) },
       { title: 'Jump to Cartridge Bay (Repos)', sub: 'Live GitHub Explorer', run: () => $('#repos').scrollIntoView({ behavior: 'smooth' }) },
-      { title: 'Jump to Off The Clock Rack', sub: 'Smart Home · Hockey · Guitar · Wedding Photo · Sim', run: () => $('#playground').scrollIntoView({ behavior: 'smooth' }) },
-      { title: 'Snap Wedding Shutter Frame', sub: '50+ Weddings · Colorado · Ice Rinks · Wineries · Zoos', run: () => { $('#btn-snap-shutter').scrollIntoView({ behavior: 'smooth', block: 'center' }); $('#btn-snap-shutter').click(); } },
+      { title: 'Jump to Off The Clock Rack', sub: 'Smart Home · Hockey · Guitar · Photography · Sim', run: () => $('#playground').scrollIntoView({ behavior: 'smooth' }) },
+      { title: 'Snap Shutter Frame', sub: '50+ Weddings · Box Collages · Milky Way · Mountains', run: () => { $('#btn-snap-shutter').scrollIntoView({ behavior: 'smooth', block: 'center' }); $('#btn-snap-shutter').click(); } },
       { title: 'Sound Ice Hockey Goal Horn', sub: 'Knights Hockey Arena Module', run: () => { $('#playground').scrollIntoView({ behavior: 'smooth' }); $('#arena-mode-hockey').click(); $('#btn-arena-trigger').click(); } },
       { title: 'Toggle Studio Chassis Theme', sub: 'Dark Studio / Dieter Rams Cream', run: () => $('#btn-theme-toggle').click() },
       { title: 'Pull Fresh Dad Joke', sub: 'Pi Smart Mirror · MMM-Dad-Jokes', run: () => { $('#playground').scrollIntoView({ behavior: 'smooth' }); $('#btn-new-joke').click(); } }
@@ -1017,138 +1016,6 @@
   }
 
   /* ------------------------------------------------------------------------
-     INTERACTIVE TERMINAL (eric@ec82:~$)
-     ------------------------------------------------------------------------ */
-  function openTerminal() {
-    $('#terminal-backdrop').classList.add('is-open');
-    setTimeout(() => $('#terminal-input').focus(), 40);
-  }
-
-  function closeTerminal() {
-    $('#terminal-backdrop').classList.remove('is-open');
-  }
-
-  function initTerminal() {
-    const out = $('#terminal-output');
-    const input = $('#terminal-input');
-    const backdrop = $('#terminal-backdrop');
-
-    const print = (text, cls = '') => {
-      const div = document.createElement('div');
-      div.className = `term-line ${cls}`;
-      div.textContent = text;
-      out.appendChild(div);
-      out.scrollTop = out.scrollHeight;
-    };
-
-    print('EC-82 WORKSTATION OS v2.6 // ERIC CHANG (echang15)', 'term-accent');
-    print('Type "help" for available commands. Try "whoami", "hobbies", "snap", "horn", or "play mainframe".', 'term-muted');
-
-    function handleCommand(raw) {
-      const cmd = raw.trim();
-      if (!cmd) return;
-      print(`eric@ec82:~$ ${cmd}`, 'term-cmd');
-      const [verb, ...rest] = cmd.toLowerCase().split(/\s+/);
-      const arg = rest.join(' ');
-
-      switch (verb) {
-        case 'help':
-          print('Commands: whoami | career | patents | hobbies | snap | horn | repos | play <game> | guitars | taps | lessons | joke | linkedin | theme | clear');
-          break;
-        case 'whoami':
-          print(`${DATA.profile.name} (@${DATA.profile.handle}) — ${DATA.profile.headline}`);
-          print(DATA.profile.origin, 'term-muted');
-          break;
-        case 'career':
-          DATA.career.forEach((c) => print(`[${c.period}] ${c.org} — ${c.role}`));
-          break;
-        case 'patents':
-          print('13 total patents during 17 years at JPMorganChase — named Prolific Inventor.', 'term-accent');
-          break;
-        case 'hobbies':
-          print('Off The Clock — Hardware & Hobbies:');
-          DATA.hobbies.forEach((h) => print(`  • ${h}`));
-          break;
-        case 'snap':
-        case 'photo':
-          AUDIO.playShutter();
-          print('📸 CLICK! Retired pro wedding photographer — 50+ weddings from Colorado to ice rinks, wineries & zoos.', 'term-accent');
-          break;
-        case 'horn':
-          AUDIO.playGoalHorn();
-          print('🚨 HONNNNNNNNK!! Knights Hockey goal horn sounded!', 'term-accent');
-          break;
-        case 'repos':
-          print(`Top featured builds (${repos.length} cataloged):`);
-          repos.slice(0, 8).forEach((r) => print(`  • ${r.name.padEnd(22)} ${r.liveUrl ? '[LIVE]' : '[CODE]'}  ${r.title}`));
-          break;
-        case 'play': {
-          const playable = repos.filter((r) => r.liveUrl);
-          if (!arg) {
-            print('Playable cartridges: ' + playable.map((r) => r.name).join(', '));
-            break;
-          }
-          const hit = playable.find((r) => r.name.toLowerCase().includes(arg) || r.title.toLowerCase().includes(arg));
-          if (hit) {
-            print(`Booting cartridge: ${hit.title}...`, 'term-accent');
-            closeTerminal();
-            openArcadeModal(hit.title, hit.liveUrl);
-          } else {
-            print(`No live cartridge matching "${arg}". Try: mainframe, stump, cricket, guitars, ontap`, 'term-err');
-          }
-          break;
-        }
-        case 'guitars':
-          print('Two decades of pointy headstocks and Floyd Roses:');
-          DATA.guitars.forEach((g) => print(`  🎸 ${g.name} — ${g.spec}`));
-          break;
-        case 'taps':
-          print('Merritt Brew House — Currently On Tap:');
-          DATA.taps.forEach((t) => print(`  🍺 Tap ${t.num}: ${t.beer} (${t.brewery}) · ${t.abv}`));
-          break;
-        case 'lessons':
-          DATA.syllabusLessons.forEach((l) => print(`${l.num}: ${l.text}`));
-          break;
-        case 'joke':
-          print(DATA.fallbackDadJokes[Math.floor(Math.random() * DATA.fallbackDadJokes.length)], 'term-accent');
-          break;
-        case 'linkedin':
-          print(`Opening ${DATA.profile.linkedin} ...`, 'term-accent');
-          window.open(DATA.profile.linkedin, '_blank');
-          break;
-        case 'theme':
-          $('#btn-theme-toggle').click();
-          print('Toggled studio chassis theme.', 'term-accent');
-          break;
-        case 'clear':
-          out.innerHTML = '';
-          break;
-        default:
-          print(`Command not found: "${verb}". Type "help" to inspect EC-82 commands.`, 'term-err');
-      }
-    }
-
-    input.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
-        handleCommand(input.value);
-        input.value = '';
-        AUDIO.playClick(700);
-      } else if (e.key === 'Escape') {
-        closeTerminal();
-      }
-    });
-
-    $('#btn-open-terminal').addEventListener('click', () => {
-      AUDIO.playClick(740);
-      openTerminal();
-    });
-    $('#btn-close-terminal').addEventListener('click', closeTerminal);
-    backdrop.addEventListener('click', (e) => {
-      if (e.target === backdrop) closeTerminal();
-    });
-  }
-
-  /* ------------------------------------------------------------------------
      GLOBAL SHORTCUTS, MODAL CLOSE & KONAMI CODE EASTER EGG
      ------------------------------------------------------------------------ */
   function initGlobalShortcuts() {
@@ -1182,19 +1049,7 @@
 
       if (e.key === 'Escape') {
         closeArcadeModal();
-        closeTerminal();
         window.EC_CLOSE_PALETTE();
-        return;
-      }
-
-      // Ignore single-key shortcuts while typing
-      const tag = document.activeElement?.tagName;
-      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
-
-      // Backtick opens terminal
-      if (e.key === '`') {
-        e.preventDefault();
-        openTerminal();
         return;
       }
     });
@@ -1218,7 +1073,6 @@
     initKitchen();
     initShutterDeck();
     initCommandPalette();
-    initTerminal();
     initGlobalShortcuts();
   });
 })();

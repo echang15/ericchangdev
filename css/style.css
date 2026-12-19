@@ -2015,18 +2015,15 @@ input {
   scrollbar-color: var(--hairline-strong) transparent;
 }
 
-.palette-list::-webkit-scrollbar,
-.terminal-output::-webkit-scrollbar {
+.palette-list::-webkit-scrollbar {
   width: 7px;
 }
 
-.palette-list::-webkit-scrollbar-track,
-.terminal-output::-webkit-scrollbar-track {
+.palette-list::-webkit-scrollbar-track {
   background: transparent;
 }
 
-.palette-list::-webkit-scrollbar-thumb,
-.terminal-output::-webkit-scrollbar-thumb {
+.palette-list::-webkit-scrollbar-thumb {
   background: var(--hairline-strong);
   border-radius: 4px;
 }
@@ -2061,63 +2058,6 @@ input {
   font-family: var(--font-mono);
   font-size: 0.7rem;
   color: var(--ink-muted);
-}
-
-/* Interactive Terminal Modal */
-.terminal-modal {
-  width: 100%;
-  max-width: 760px;
-  height: min(74vh, 540px);
-  background: #0a0f0c;
-  border: 1px solid rgba(52, 211, 153, 0.25);
-  border-radius: var(--radius-lg);
-  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.8);
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  font-family: var(--font-mono);
-  color: #d7f7e4;
-}
-
-.terminal-output {
-  flex: 1;
-  overflow-y: auto;
-  padding: 18px;
-  font-size: 0.84rem;
-  line-height: 1.55;
-  white-space: pre-wrap;
-}
-
-.term-line { margin: 0 0 6px; }
-.term-cmd { color: var(--accent-amber); }
-.term-accent { color: #34d399; }
-.term-muted { color: #71887c; }
-.term-err { color: #f87171; }
-
-.terminal-input-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 12px 18px;
-  background: #070b09;
-  border-top: 1px solid rgba(52, 211, 153, 0.16);
-}
-
-.terminal-prompt {
-  color: var(--accent-amber);
-  font-size: 0.84rem;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-.terminal-input {
-  flex: 1;
-  border: none;
-  background: transparent;
-  color: #f2fff7;
-  font-family: var(--font-mono);
-  font-size: 0.84rem;
-  outline: none;
 }
 
 /* Toast Notification */
