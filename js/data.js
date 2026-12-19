@@ -456,7 +456,7 @@ window.EC_DATA = {
     'Karate — earned my Black Belt through years of kata, sparring, and discipline',
     'Homebrewing — used to homebrew my own beer, cider, and wine (now pouring craft kegs at Merritt Brew House)',
     'Woodworking — shop builds, hardwood joinery, custom furniture & hands-on craft',
-    'Cooking — high-heat cast iron searing, slow braises, wok cooking & feeding the crew',
+    'Cooking — sous vide (cooking with science), self-taught French technique, pellet grill, strong opinions on cooking oils, and Team Garlic for life',
     'Ice Hockey — hitting the ice & running the serverless Knights Hockey portal (deknightshockey.com)',
     'Guitar — two decades of pointy headstocks, Floyd Roses, and high-gain riffs',
     'Gaming & Esports — former sponsored video game player ($50/mo at UD ’04!) + CS2 5v10 broadcast dashboards',
@@ -471,10 +471,46 @@ window.EC_DATA = {
   ],
 
   cookModes: [
-    { id: 'sear', short: 'CAST IRON', title: 'High-Heat Cast Iron Sear', surface: '500°F', target: '132°F', note: 'Ripping-hot cast iron, butter baste with garlic & thyme — locking in a deep Maillard crust.' },
-    { id: 'smoke', short: 'LOW & SLOW', title: 'Low & Slow Smoke / Braise', surface: '225°F', target: '203°F', note: 'Patience, steady heat, and clean smoke until it probes like warm butter.' },
-    { id: 'wok', short: 'WOK HEI', title: 'Carbon Steel Wok', surface: '650°F', target: 'FAST', note: 'Mise en place locked in, screaming-hot carbon steel, and quick tosses for authentic wok hei.' },
-    { id: 'roast', short: 'ROAST', title: 'High-Heat Roast & Bake', surface: '425°F', target: '165°F', note: 'Crispy golden edges, balanced seasoning, and serving everything hot off the board.' }
+    {
+      id: 'sousvide',
+      short: 'SOUS VIDE',
+      title: 'Sous Vide — Cooking With Science',
+      surfaceLabel: 'Water Bath',
+      surface: '131.5°F',
+      targetLabel: 'Precision',
+      target: '±0.1°F',
+      note: 'Where it all started: precision immersion circulation to nail edge-to-edge perfection before a blazing-hot finish.'
+    },
+    {
+      id: 'french',
+      short: 'FRENCH',
+      title: 'Self-Taught French Technique',
+      surfaceLabel: 'Pan / Fond',
+      surface: '350°F',
+      targetLabel: 'Finish',
+      target: 'BUTTER',
+      note: 'Taught myself classical French cooking — building fond, pan sauces, reductions, and basting with butter, thyme, and garlic.'
+    },
+    {
+      id: 'pellet',
+      short: 'PELLET GRILL',
+      title: 'Pellet Grill Low & Slow',
+      surfaceLabel: 'Pit Temp',
+      surface: '225°F',
+      targetLabel: 'Target Probe',
+      target: '203°F',
+      note: 'Dialed-in wood pellet smoke and steady PID control until the bark sets and it probes like warm butter.'
+    },
+    {
+      id: 'oils',
+      short: 'OILS & GARLIC',
+      title: 'Strong Oil Opinions · Team Garlic',
+      surfaceLabel: 'Avocado Smoke',
+      surface: '520°F',
+      targetLabel: 'Garlic Rule',
+      target: 'HEART',
+      note: 'Right oil for the right heat: avocado for screaming sears, clarified butter for browning, good EVOO strictly for finishing — and Team Garlic for life.'
+    }
   ],
 
   photoFrames: [

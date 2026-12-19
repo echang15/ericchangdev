@@ -860,6 +860,8 @@
       const c = DATA.cookModes[idx];
       $('#cook-title').textContent = c.title;
       $('#cook-note').textContent = c.note;
+      if ($('#cook-surface-label')) $('#cook-surface-label').textContent = c.surfaceLabel || 'Temp';
+      if ($('#cook-target-label')) $('#cook-target-label').textContent = c.targetLabel || 'Target';
       $('#cook-surface').textContent = c.surface;
       $('#cook-target').textContent = c.target;
       chipsWrap.querySelectorAll('[data-cook]').forEach((b) => {
@@ -878,7 +880,7 @@
     $('#btn-cook-sizzle').addEventListener('click', () => {
       const c = DATA.cookModes[idx];
       if (typeof AUDIO.playSizzle === 'function') AUDIO.playSizzle();
-      showToast(`🔥 ${c.title} at ${c.surface} — dinner is underway!`);
+      showToast(`🧄🔥 ${c.title} (${c.surface}) — Team Garlic for life!`);
     });
 
     renderCook();
