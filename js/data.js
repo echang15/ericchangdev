@@ -452,10 +452,10 @@ window.EC_DATA = {
 
   hobbies: [
     'Smart Home Lab — running Home Assistant, building custom ESP32 chips, WLED lighting setups, and a custom walnut-framed Raspberry Pi + LCD smart mirror family hub',
-    'Wedding Photography — retired pro photographer with 50+ weddings captured across Colorado, ice rinks, wineries, and zoos',
+    'Photography — retired pro with 50+ weddings (fancy hotels and drunk brides to intimate backyard ceremonies), plywood-box family collages, Milky Way chases, and mountain hikes for golden light',
     'Karate — earned my Black Belt through years of kata, sparring, and discipline',
     'Homebrewing — brewed beer, cider, and wine with friends, chasing Guinness clones & favorite Hefeweizens (now pouring craft kegs at Merritt Brew House)',
-    'Woodworking — built cabinets, desks, bookcases, and plenty of cutting boards in walnut, maple, and purpleheart (survived 1 major router vs. pinky incident)',
+    'Woodworking — custom cabinets, desks, bookcases, and cutting boards in walnut, maple, and purpleheart — including custom order requests from across the pond in London (survived 1 major router vs. pinky incident)',
     'Cooking — sous vide (cooking with science), self-taught French technique, pellet grill, strong opinions on cooking oils, and Team Garlic for life',
     'Ice Hockey — hitting the ice & running the serverless Knights Hockey portal (deknightshockey.com)',
     'Guitar — two decades of pointy headstocks, Floyd Roses, and high-gain riffs',
@@ -497,12 +497,12 @@ window.EC_DATA = {
     {
       id: 'shop',
       short: 'THE BUILDS',
-      name: 'Cabinets, Desks, Bookcases & Boards',
+      name: 'Cabinets, Desks, Boards & London Orders',
       janka: 1200,
       metric: 'PINKY: SURVIVED',
       swatch: '#8f623d',
-      grain: 'Custom cabinets, desks, bookcases, and many pretty cutting boards — plus surviving one major router vs. pinky incident.',
-      joinery: '1 Router Incident · Respect The Bit'
+      grain: 'Custom cabinets, desks, bookcases, and plenty of cutting boards — even fulfilling custom order requests from across the pond in London — plus surviving one major router vs. pinky incident.',
+      joinery: 'Custom Orders To London · Respect The Bit'
     }
   ],
 
@@ -551,39 +551,46 @@ window.EC_DATA = {
 
   photoFrames: [
     {
-      id: 'colorado',
-      short: 'COLORADO',
-      title: 'Colorado Destination Wedding',
+      id: 'weddings',
+      short: '50+ WEDDINGS',
+      title: 'Fancy Hotels to Backyard Vows',
+      exposure: '50+ WEDDINGS · FULL FRAME · RAW',
+      note: '50+ weddings captured across the entire spectrum — from fancy hotels and hilariously drunk brides to laid-back backyard ceremonies and raw, emotional intimate moments.'
+    },
+    {
+      id: 'box',
+      short: 'PLYWOOD BOX',
+      title: 'Families In A Plywood Box',
+      exposure: 'f/5.6 · 1/200s · ISO 100 · STROBE',
+      note: 'Literally shoving whole families into a custom-built plywood box to stitch together playful, larger-than-life studio box collages.'
+    },
+    {
+      id: 'milkyway',
+      short: 'MILKY WAY',
+      title: 'Waiting On The Milky Way',
+      exposure: 'f/1.8 · 20s · ISO 3200 · 14mm',
+      note: 'Patience in the dark — scouting clear skies and waiting out the night for that single crisp exposure of the Milky Way.'
+    },
+    {
+      id: 'mountains',
+      short: 'MOUNTAINS',
+      title: 'Hiking Mountains For The Light',
       exposure: 'f/1.4 · 1/2000s · ISO 100 · 35mm',
-      note: 'Traveled out to Colorado to shoot mountain backdrops, crisp high-altitude golden hour light, and sweeping destination portraits.'
+      note: 'Hauling full-frame glass up mountain trails — from Colorado peaks to ridgelines — to catch five minutes of unforgettable golden-hour light.'
     },
     {
       id: 'icerink',
       short: 'ICE RINK',
-      title: 'On The Ice Rink',
+      title: 'Weddings On The Ice Rink',
       exposure: 'f/2.0 · 1/640s · ISO 1600 · 70–200mm',
-      note: 'Bringing two worlds together — shooting wedding moments right on the ice under harsh arena lighting without missing a single beat.'
+      note: 'Bringing two worlds together — capturing wedding moments right on the ice under harsh arena lighting without missing a single beat.'
     },
     {
-      id: 'winery',
-      short: 'WINERY',
-      title: 'Vineyard & Winery Sunset',
+      id: 'venues',
+      short: 'WINERIES & ZOOS',
+      title: 'Wineries, Zoos & Wild Backdrops',
       exposure: 'f/1.8 · 1/1000s · ISO 200 · 85mm',
-      note: 'Warm sunset rows, barrel-room candids, and golden backlight cutting straight through the vines.'
-    },
-    {
-      id: 'zoo',
-      short: 'ZOO',
-      title: 'At The Zoo',
-      exposure: 'f/2.8 · 1/500s · ISO 400 · 24–70mm',
-      note: 'Unscripted wildlife cameos, vibrant outdoor color, and unforgettable wedding portraits you definitely don’t get in a ballroom.'
-    },
-    {
-      id: 'retired',
-      short: '50+ WEDDINGS',
-      title: 'Retired Pro Behind The Lens',
-      exposure: '50+ WEDDINGS · FULL FRAME · RAW',
-      note: '50+ weddings shot professionally — mastering high-pressure live timelines, low-light receptions, and once-in-a-lifetime unscripted moments.'
+      note: 'Golden vineyard rows, barrel-room candids, and unscripted wildlife cameos at the zoo — everywhere a standard ballroom could never go.'
     }
   ],
 
