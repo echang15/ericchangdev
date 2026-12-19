@@ -13,7 +13,7 @@ window.EC_DATA = {
     github: 'https://github.com/echang15',
     origin: 'Born in NJ · Raised in Delaware · UD ’04 Blue Hen',
     headline: 'Technical Enablement Expert · Prolific Inventor · Builder of Interactive Things',
-    bio: 'Driving AI adoption and engineering modernisation for 20,000+ engineers at Barclays after 17 years and 13 patents at JPMorganChase. Off the clock: smart home builds (Home Assistant, ESP32, WLED, Raspberry Pi smart mirrors), ice hockey, guitar, woodworking, cooking, sim racing, retired pro wedding photographer (50+ weddings), and former sponsored video game player.'
+    bio: 'Driving AI adoption and engineering modernisation for 20,000+ engineers at Barclays after 17 years and 13 patents at JPMorganChase. Off the clock: smart home builds (Home Assistant, ESP32, WLED, Raspberry Pi smart mirrors), ice hockey, karate black belt, guitar, woodworking, cooking, former homebrewer (beer, cider & wine), sim racing, retired pro wedding photographer (50+ weddings), and former sponsored video game player.'
   },
 
   career: [
@@ -396,6 +396,42 @@ window.EC_DATA = {
       liveUrl: null
     },
     {
+      name: 'nfc-asset-tracker',
+      title: 'NFC Asset Tracker',
+      category: 'sim',
+      featured: true,
+      language: 'Python',
+      stars: 0,
+      forks: 0,
+      description: 'Self-hosted Python + SQLite scan station for checking laptops, cameras, and tools in/out by tapping NFC tags and ID badges on a USB reader — with sound/color feedback and an admin dashboard.',
+      url: 'https://github.com/echang15/nfc-asset-tracker',
+      liveUrl: null
+    },
+    {
+      name: 'pillow-test',
+      title: 'Knights Hype Video Engine',
+      category: 'web',
+      featured: true,
+      language: 'Python',
+      stars: 0,
+      forks: 0,
+      description: 'Programmatic Python & Pillow video renderer with a custom procedural audio beat synthesizer that builds animated Knights hockey hype MP4 videos from photos and scenes.',
+      url: 'https://github.com/echang15/pillow-test',
+      liveUrl: null
+    },
+    {
+      name: 'cisco_emu',
+      title: 'Cisco 6509 IOS Emulator',
+      category: 'web',
+      featured: false,
+      language: 'JavaScript',
+      stars: 0,
+      forks: 1,
+      description: 'Browser-based interactive terminal emulator recreating the classic Cisco Catalyst 6509 network switch IOS command-line experience.',
+      url: 'https://github.com/echang15/cisco_emu',
+      liveUrl: null
+    },
+    {
       name: 'rapidprototyping-django',
       title: 'Rapid Prototyping w/ Django',
       category: 'web',
@@ -443,9 +479,11 @@ window.EC_DATA = {
   hobbies: [
     'Smart Home Lab — running Home Assistant, building custom ESP32 chips, WLED lighting setups, and Raspberry Pi smart mirrors',
     'Wedding Photography — retired pro photographer with 50+ weddings captured across Colorado, ice rinks, wineries, and zoos',
+    'Karate — earned my Black Belt through years of kata, sparring, and discipline',
+    'Homebrewing — used to homebrew my own beer, cider, and wine (now pouring craft kegs at Merritt Brew House)',
     'Woodworking — shop builds, hardwood joinery, custom furniture & hands-on craft',
     'Cooking — high-heat cast iron searing, slow braises, wok cooking & feeding the crew',
-    'Ice Hockey — hitting the ice & running the serverless Knights Hockey portal',
+    'Ice Hockey — hitting the ice & running the serverless Knights Hockey portal (deknightshockey.com)',
     'Guitar — two decades of pointy headstocks, Floyd Roses, and high-gain riffs',
     'Gaming & Esports — former sponsored video game player ($50/mo at UD ’04!) + CS2 5v10 broadcast dashboards',
     'Sim Racing — Automobilista 2 & Assetto Corsa Rally telemetry synced to Home Assistant & WLED'

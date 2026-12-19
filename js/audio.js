@@ -375,6 +375,50 @@
     src.start(now);
   }
 
+  function playBoardBreak() {
+    if (!state.enabled) return;
+    const ctx = ensureContext();
+    if (!ctx) return;
+
+    const now = ctx.currentTime;
+    // Sharp wooden snap noise + low thump impact
+    const len = Math.floor(ctx.sampleRate * 0.14);
+    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    const ch = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) {
+      const env = Math.pow(1 - i / len, 2.6);
+      ch[i] = (Math.random() * 2 - 1) * env;
+    }
+
+    const noise = ctx.createBufferSource();
+    noise.buffer = buf;
+    const bp = ctx.createBiquadFilter();
+    bp.type = 'bandpass';
+    bp.frequency.setValueAtTime(1650, now);
+    bp.Q.value = 1.1;
+
+    const ng = ctx.createGain();
+    ng.gain.setValueAtTime(0.55, now);
+    ng.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+
+    noise.connect(bp);
+    bp.connect(ng);
+    ng.connect(state.master);
+    noise.start(now);
+
+    const thump = ctx.createOscillator();
+    const tg = ctx.createGain();
+    thump.type = 'triangle';
+    thump.frequency.setValueAtTime(210, now);
+    thump.frequency.exponentialRampToValueAtTime(52, now + 0.1);
+    tg.gain.setValueAtTime(0.45, now);
+    tg.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+    thump.connect(tg);
+    tg.connect(state.master);
+    thump.start(now);
+    thump.stop(now + 0.12);
+  }
+
   window.EC_AUDIO = {
     state,
     ensureContext,
@@ -389,6 +433,7 @@
     playShutter,
     playWoodTap,
     playSizzle,
+    playBoardBreak,
     getAnalyser: () => state.analyser,
     setEnabled(val) {
       state.enabled = Boolean(val);

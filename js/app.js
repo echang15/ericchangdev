@@ -865,12 +865,15 @@
   function initArenaModule() {
     let mode = 'hockey';
     let goals = 3;
+    let boards = 10;
     let clutches = 5;
     let lampTimer = null;
 
     const renderMode = () => {
       $('#arena-mode-hockey').classList.toggle('is-active', mode === 'hockey');
+      $('#arena-mode-karate').classList.toggle('is-active', mode === 'karate');
       $('#arena-mode-esports').classList.toggle('is-active', mode === 'esports');
+      const repoLink = $('#arena-repo-link');
 
       if (mode === 'hockey') {
         $('#arena-badge').textContent = 'KNIGHTS HOCKEY';
@@ -884,8 +887,22 @@
         $('#arena-note').textContent =
           'Lifelong ice hockey player & builder of the NHL-style Knights Hockey team portal (schedules, skater/goalie stats, and game-day rosters on AWS).';
         $('#btn-arena-trigger').textContent = 'SOUND GOAL HORN';
-        $('#arena-repo-link').textContent = 'DEKNIGHTSHOCKEY.COM ↗';
-        $('#arena-repo-link').href = 'https://deknightshockey.com';
+        repoLink.style.display = '';
+        repoLink.textContent = 'DEKNIGHTSHOCKEY.COM ↗';
+        repoLink.href = 'https://deknightshockey.com';
+      } else if (mode === 'karate') {
+        $('#arena-badge').textContent = 'BLACK BELT';
+        $('#arena-kicker').textContent = 'KARATE // DISCIPLINE · KATA · SPARRING';
+        $('#arena-stat1-label').textContent = 'Boards Broken';
+        $('#arena-stat1-val').textContent = String(boards).padStart(2, '0');
+        $('#arena-stat2-label').textContent = 'Belt Rank';
+        $('#arena-stat2-val').textContent = 'BLK';
+        $('#arena-stat3-label').textContent = 'Focus';
+        $('#arena-stat3-val').textContent = 'DOJO';
+        $('#arena-note').textContent =
+          'Earned my Black Belt in Karate — years of kata, sparring, and showing up consistently to sharpen discipline and master the fundamentals.';
+        $('#btn-arena-trigger').textContent = 'STRIKE BOARD (KIAI!)';
+        repoLink.style.display = 'none';
       } else {
         $('#arena-badge').textContent = '$50/MO · UD ’04';
         $('#arena-kicker').textContent = 'FORMER SPONSORED VIDEO GAME PLAYER';
@@ -898,14 +915,21 @@
         $('#arena-note').textContent =
           'Former sponsored competitive video game player in college (a glorious $50/month!) — now building 1080p CS2 stadium broadcast dashboards with WLED cues.';
         $('#btn-arena-trigger').textContent = 'TRIGGER CLUTCH ACE';
-        $('#arena-repo-link').textContent = 'CS2 STADIUM DASH ↗';
-        $('#arena-repo-link').href = 'https://github.com/echang15/cs2-dash';
+        repoLink.style.display = '';
+        repoLink.textContent = 'CS2 STADIUM DASH ↗';
+        repoLink.href = 'https://github.com/echang15/cs2-dash';
       }
     };
 
     $('#arena-mode-hockey').addEventListener('click', () => {
       mode = 'hockey';
       AUDIO.playClick(660);
+      renderMode();
+    });
+
+    $('#arena-mode-karate').addEventListener('click', () => {
+      mode = 'karate';
+      AUDIO.playClick(700);
       renderMode();
     });
 
@@ -925,6 +949,12 @@
         AUDIO.playGoalHorn();
         lampText.textContent = 'GOAL!!';
         showToast('🚨 KNIGHTS SCORE! Goal horn sounded!');
+      } else if (mode === 'karate') {
+        boards++;
+        if (typeof AUDIO.playBoardBreak === 'function') AUDIO.playBoardBreak();
+        else AUDIO.playClick(420);
+        lampText.textContent = 'OSU!!';
+        showToast('🥋 Clean strike! Black Belt board break.');
       } else {
         clutches++;
         AUDIO.playFanfare();
