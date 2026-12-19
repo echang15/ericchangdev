@@ -139,19 +139,11 @@
         </div>
         <span class="career-period-tag">${c.period}</span>
       </div>
-      <div class="career-columns">
-        <div>
-          <h4 class="career-col-title">Key Accomplishments</h4>
-          <ul class="career-list">
-            ${c.accomplishments.map((a) => `<li>${a}</li>`).join('')}
-          </ul>
-        </div>
-        <div>
-          <h4 class="career-col-title">Lessons Learned</h4>
-          <ul class="career-list">
-            ${c.lessons.map((l) => `<li>${l}</li>`).join('')}
-          </ul>
-        </div>
+      <div>
+        <h4 class="career-col-title">Key Accomplishments</h4>
+        <ul class="career-list">
+          ${c.accomplishments.map((a) => `<li>${a}</li>`).join('')}
+        </ul>
       </div>
     `;
   }

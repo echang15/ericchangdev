@@ -29,12 +29,6 @@ window.EC_DATA = {
         'Drive AI adoption across 20,000+ engineers globally',
         'Lead hands-on Technical Enablement workshops and talks',
         'Champion Engineering Modernisation across enterprise teams'
-      ],
-      lessons: [
-        'English and The Queen’s English are definitely not the same.',
-        'Be the change you want to see in engineering culture.',
-        'Ask for help early — leverage the room.',
-        'Always ask "Why?" before jumping to the solution.'
       ]
     },
     {
@@ -45,16 +39,11 @@ window.EC_DATA = {
       role: 'Expert Engineer & Prolific Inventor',
       period: '2006 — 2023 (17 yrs)',
       accomplishments: [
+        'Graduate of the Expert Engineer Program (2017)',
         '13 Total Patents — named Prolific Inventor',
+        'Designed the developer new hire curriculum & led New Hire Orientation',
         'Led billion-dollar+ enterprise infrastructure programmes',
-        'Built and taught New Hire Orientation for incoming engineers',
         'Drove the Leadership Engineering Advancement Program (LEAP)'
-      ],
-      lessons: [
-        'You are the manager of your own career.',
-        'Be the Doctor, not the Waiter — diagnose, don’t just take orders.',
-        'Networking compounds over decades.',
-        'Get involved and give back to the next generation.'
       ]
     },
     {
@@ -69,11 +58,6 @@ window.EC_DATA = {
         'Transformed the entire company IT infrastructure from the ground up',
         'Wore every hat — networking, systems, support, and operations',
         'Learned the real-world value of every dollar and minute of downtime'
-      ],
-      lessons: [
-        'Clarified exactly what I did NOT want to spend my life doing.',
-        'Micromanagement is a disease.',
-        'When everything is Top Urgent, nothing is Top Urgent.'
       ]
     },
     {
@@ -88,12 +72,6 @@ window.EC_DATA = {
         'Returned 20 years later to lecture students on "The Unwritten Syllabus"',
         'Built lifelong friendships and foundational grit',
         'Survived Discrete Math (and Cannon Hall legends)'
-      ],
-      lessons: [
-        'Hard work beats raw talent.',
-        'Habits — good or bad — compound relentlessly.',
-        'You can always reinvent yourself.',
-        'Nobody actually wins at Jager-Pong.'
       ]
     }
   ],
