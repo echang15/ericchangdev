@@ -24,7 +24,6 @@ window.EC_DATA = {
       shortOrg: 'Barclays',
       role: 'Technical Enablement Expert',
       period: '2023 — Present',
-      quote: '"Be the change you want to see — and never stop asking why."',
       accomplishments: [
         'Run the Global Expert Engineer Programme',
         'Drive AI adoption across 20,000+ engineers globally',
@@ -45,7 +44,6 @@ window.EC_DATA = {
       shortOrg: 'JPMorganChase',
       role: 'Expert Engineer & Prolific Inventor',
       period: '2006 — 2023 (17 yrs)',
-      quote: '"Intrapreneurship is a safe way to be an entrepreneur — I reinvented myself every 2–3 years without leaving the building."',
       accomplishments: [
         '13 Total Patents — named Prolific Inventor',
         'Led billion-dollar+ enterprise infrastructure programmes',
@@ -66,7 +64,6 @@ window.EC_DATA = {
       shortOrg: 'Top Line',
       role: 'IT Infrastructure Transformer',
       period: '2004 — 2006',
-      quote: '"Tech isn’t just about code; it’s about solving business problems. If the trucks don’t move, nobody gets paid."',
       accomplishments: [
         'First real post-grad role in fast-paced logistics',
         'Transformed the entire company IT infrastructure from the ground up',
@@ -86,7 +83,6 @@ window.EC_DATA = {
       shortOrg: 'UD ’04',
       role: 'B.S. Alumni & Guest Speaker',
       period: '2000 — 2004',
-      quote: '"In college you have a rubric. In your career there is no rubric — write your own."',
       accomplishments: [
         'Sponsored video gamer — $50 a month!',
         'Returned 20 years later to lecture students on "The Unwritten Syllabus"',

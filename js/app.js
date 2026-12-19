@@ -126,27 +126,7 @@
     // Skills
     $('#linkedin-skills').innerHTML = DATA.skills.map((s) => `<span class="skill-tag">${s}</span>`).join('');
 
-    // Unwritten Syllabus Deck
-    const renderLesson = () => {
-      const item = DATA.syllabusLessons[lessonIndex];
-      $('#syllabus-num').textContent = `${item.num} (${lessonIndex + 1}/${DATA.syllabusLessons.length})`;
-      $('#syllabus-body').textContent = item.text;
-    };
-
-    $('#btn-prev-lesson').addEventListener('click', () => {
-      lessonIndex = (lessonIndex - 1 + DATA.syllabusLessons.length) % DATA.syllabusLessons.length;
-      AUDIO.playClick(580);
-      renderLesson();
-    });
-
-    $('#btn-next-lesson').addEventListener('click', () => {
-      lessonIndex = (lessonIndex + 1) % DATA.syllabusLessons.length;
-      AUDIO.playClick(700);
-      renderLesson();
-    });
-
     renderCareerStage();
-    renderLesson();
   }
 
   function renderCareerStage() {
@@ -159,7 +139,6 @@
         </div>
         <span class="career-period-tag">${c.period}</span>
       </div>
-      <blockquote class="career-quote">${c.quote}</blockquote>
       <div class="career-columns">
         <div>
           <h4 class="career-col-title">Key Accomplishments</h4>

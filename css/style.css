@@ -879,7 +879,7 @@ input {
   display: grid;
   grid-template-columns: 1.25fr 0.75fr;
   gap: 24px;
-  align-items: start;
+  align-items: stretch;
 }
 
 .channel-selector {
@@ -1039,6 +1039,7 @@ input {
   display: flex;
   flex-direction: column;
   gap: 14px;
+  height: 100%;
 }
 
 .linkedin-headline {
