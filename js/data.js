@@ -447,11 +447,11 @@ window.EC_DATA = {
     { id: 'ha', name: 'Home Assistant Core', meta: 'MQTT + HACS · 24/7', on: true },
     { id: 'esp32', name: 'Custom ESP32 Chips', meta: 'Sensors · Relays · Telemetry', on: true },
     { id: 'wled', name: 'WLED House & Rig Strips', meta: 'Race Hub + CS2 Synced', on: true },
-    { id: 'pi', name: 'Raspberry Pi Smart Mirrors', meta: 'MagicMirror² + Photo Wall', on: true }
+    { id: 'pi', name: 'Raspberry Pi Smart Mirror', meta: 'Walnut Frame · Family Info Hub', on: true }
   ],
 
   hobbies: [
-    'Smart Home Lab — running Home Assistant, building custom ESP32 chips, WLED lighting setups, and Raspberry Pi smart mirrors',
+    'Smart Home Lab — running Home Assistant, building custom ESP32 chips, WLED lighting setups, and a custom walnut-framed Raspberry Pi + LCD smart mirror family hub',
     'Wedding Photography — retired pro photographer with 50+ weddings captured across Colorado, ice rinks, wineries, and zoos',
     'Karate — earned my Black Belt through years of kata, sparring, and discipline',
     'Homebrewing — brewed beer, cider, and wine with friends, chasing Guinness clones & favorite Hefeweizens (now pouring craft kegs at Merritt Brew House)',
