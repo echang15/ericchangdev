@@ -222,7 +222,7 @@ window.EC_DATA = {
       language: 'HTML',
       stars: 0,
       forks: 0,
-      description: 'Two decades of pointy headstocks and Floyd Roses — interactive static archive of Jacksons, Charvels, Strats, Strandbergs, and Kiesels.',
+      description: 'Two decades of pointy headstocks and Floyd Roses — interactive static archive of Jacksons, Charvels, Vola, Strandberg, LTD, and Fender Strats.',
       url: 'https://github.com/echang15/guitars',
       liveUrl: 'https://echang15.github.io/guitars/'
     },
@@ -421,13 +421,14 @@ window.EC_DATA = {
   ],
 
   guitars: [
-    { name: 'Jackson Custom Shop Soloist', spec: 'Neck-thru shred machine · Floyd Rose · Pointy headstock royalty' },
-    { name: 'Jackson USA Dinky', spec: 'Fast compound-radius neck · High-output bridge humbucker' },
-    { name: 'Charvel San Dimas Model 1', spec: '80s superstrat pedigree · Pure rock & metal ergonomics' },
-    { name: 'Jackson Kelly Professional', spec: 'Offset angular silhouette · Made for palm-muted riffs' },
-    { name: 'Strandberg Boden', spec: 'Headless ergonomic EndurNeck · Modern precision instrument' },
-    { name: 'Kiesel Ares', spec: 'Custom-built California bevel-top · Effortless upper-fret access' },
-    { name: 'Fender MIJ Strat', spec: 'Made in Japan classic · Bell-like cleans to gritty crunch' }
+    { short: 'Custom Shop Soloist', name: 'Jackson Custom Shop Soloist', spec: 'Blue burst flame top · Pointy headstock royalty' },
+    { short: '93 USA Dinky', name: '1993 Jackson USA Dinky', spec: 'California Sunset graphic · USA shred classic' },
+    { short: '90 Kelly Pro', name: '1990 Jackson Kelly Professional', spec: 'Satin black · Offset angular riff machine' },
+    { short: 'Charvel MIJ Strat', name: 'Charvel MIJ Strat', spec: 'Aqua blue quilt · Made in Japan superstrat' },
+    { short: 'San Dimas Model 1', name: 'Charvel San Dimas Model 1', spec: 'Metallic red · 80s rock & metal ergonomics' },
+    { short: 'Vola Ares', name: 'Vola Ares', spec: 'Teal quilt · Japanese-crafted modern shredder' },
+    { short: 'Strandberg Boden', name: 'Strandberg Boden', spec: 'Teal burst · Headless ergonomic EndurNeck' },
+    { short: 'LTD M1000', name: 'LTD M1000', spec: 'White · High-gain Floyd Rose workhorse' }
   ],
 
   taps: [

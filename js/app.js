@@ -554,7 +554,7 @@
     chipWrap.innerHTML = DATA.guitars
       .map(
         (g, i) => `
-      <button type="button" class="guitar-chip ${i === 0 ? 'is-active' : ''}" data-idx="${i}">${g.name.replace('Jackson ', '').replace('Fender ', '')}</button>
+      <button type="button" class="guitar-chip ${i === 0 ? 'is-active' : ''}" data-idx="${i}">${g.short || g.name}</button>
     `
       )
       .join('');
