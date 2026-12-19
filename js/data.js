@@ -455,7 +455,7 @@ window.EC_DATA = {
     'Wedding Photography — retired pro photographer with 50+ weddings captured across Colorado, ice rinks, wineries, and zoos',
     'Karate — earned my Black Belt through years of kata, sparring, and discipline',
     'Homebrewing — used to homebrew my own beer, cider, and wine (now pouring craft kegs at Merritt Brew House)',
-    'Woodworking — shop builds, hardwood joinery, custom furniture & hands-on craft',
+    'Woodworking — built cabinets, desks, bookcases, and plenty of cutting boards in walnut, maple, and purpleheart (survived 1 major router vs. pinky incident)',
     'Cooking — sous vide (cooking with science), self-taught French technique, pellet grill, strong opinions on cooking oils, and Team Garlic for life',
     'Ice Hockey — hitting the ice & running the serverless Knights Hockey portal (deknightshockey.com)',
     'Guitar — two decades of pointy headstocks, Floyd Roses, and high-gain riffs',
@@ -464,10 +464,46 @@ window.EC_DATA = {
   ],
 
   woodSpecies: [
-    { id: 'walnut', short: 'WALNUT', name: 'American Black Walnut', janka: 1010, swatch: '#5c4033', grain: 'Chocolate heartwood · Straight to figured grain', joinery: 'Dovetails · Rubio Monocoat oil' },
-    { id: 'oak', short: 'WHITE OAK', name: 'Quarter-Sawn White Oak', janka: 1360, swatch: '#a68256', grain: 'Ray fleck figure · Rock-solid shop classic', joinery: 'Mortise & Tenon · Hardwax oil' },
-    { id: 'maple', short: 'HARD MAPLE', name: 'Hard Rock Maple', janka: 1450, swatch: '#d6b687', grain: 'Tight creamy grain · End-grain butcher block king', joinery: 'End-grain glue-up · Mineral oil + wax' },
-    { id: 'cherry', short: 'CHERRY', name: 'American Black Cherry', janka: 950, swatch: '#9c523b', grain: 'Warm amber patina · Darkens beautifully in sunlight', joinery: 'Box joints · Hand-rubbed tung oil' }
+    {
+      id: 'walnut',
+      short: 'WALNUT',
+      name: 'American Black Walnut',
+      janka: 1010,
+      metric: '1,010 lbf Janka',
+      swatch: '#5c4033',
+      grain: 'Rich chocolate heartwood — favorite for desks, cabinets, bookcases, and cutting boards.',
+      joinery: 'Cabinets · Desks · Cutting Boards'
+    },
+    {
+      id: 'maple',
+      short: 'MAPLE',
+      name: 'Hard Rock Maple',
+      janka: 1450,
+      metric: '1,450 lbf Janka',
+      swatch: '#d6b687',
+      grain: 'Tight creamy grain — go-to hardwood for end-grain cutting boards, bookcases, and clean contrast.',
+      joinery: 'Cutting Boards · Bookcases'
+    },
+    {
+      id: 'purpleheart',
+      short: 'PURPLEHEART',
+      name: 'South American Purpleheart',
+      janka: 2520,
+      metric: '2,520 lbf Janka',
+      swatch: '#6b2d4e',
+      grain: 'Dense exotic accent lumber that makes cutting boards pop — tough on bits, unmistakable finish.',
+      joinery: 'Statement Cutting Boards · Accents'
+    },
+    {
+      id: 'shop',
+      short: 'THE BUILDS',
+      name: 'Cabinets, Desks, Bookcases & Boards',
+      janka: 1200,
+      metric: 'PINKY: SURVIVED',
+      swatch: '#8f623d',
+      grain: 'Custom cabinets, desks, bookcases, and many pretty cutting boards — plus surviving one major router vs. pinky incident.',
+      joinery: '1 Router Incident · Respect The Bit'
+    }
   ],
 
   cookModes: [

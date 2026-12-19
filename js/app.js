@@ -820,7 +820,7 @@
       $('#wood-name').textContent = w.name;
       $('#wood-grain').textContent = w.grain;
       $('#wood-joinery').textContent = w.joinery;
-      $('#wood-janka').textContent = `${w.janka.toLocaleString()} lbf Janka`;
+      $('#wood-janka').textContent = w.metric || `${w.janka.toLocaleString()} lbf Janka`;
       chipsWrap.querySelectorAll('[data-wood]').forEach((b) => {
         b.classList.toggle('is-active', Number(b.dataset.wood) === idx);
       });
@@ -837,7 +837,11 @@
     $('#btn-wood-tap').addEventListener('click', () => {
       const w = DATA.woodSpecies[idx];
       if (typeof AUDIO.playWoodTap === 'function') AUDIO.playWoodTap(w.janka);
-      showToast(`🪵 Solid ${w.name} (${w.janka.toLocaleString()} lbf Janka) — ready for the bench!`);
+      showToast(
+        w.id === 'shop'
+          ? '🪵 Survived 1 major router vs. pinky incident — still building!'
+          : `🪵 Solid ${w.name} (${w.metric}) — ready for the bench!`
+      );
     });
 
     renderWood();
