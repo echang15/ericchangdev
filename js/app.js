@@ -9,7 +9,7 @@
   let repos = DATA.repos.map((r) => ({ ...r }));
   let activeCategory = 'all';
   let searchQuery = '';
-  let sortBy = 'featured';
+  let sortBy = 'live';
   let activeCareerId = DATA.career[0].id;
   let lessonIndex = 0;
   let guitarIndex = 0;
@@ -167,8 +167,8 @@
     });
 
     $('#btn-sort-repos').addEventListener('click', () => {
-      const order = ['featured', 'stars', 'live'];
-      const labels = { featured: 'SORT: FEATURED', stars: 'SORT: STARS', live: 'SORT: PLAYABLE FIRST' };
+      const order = ['live', 'featured', 'stars'];
+      const labels = { live: 'SORT: PLAYABLE FIRST', featured: 'SORT: FEATURED', stars: 'SORT: STARS' };
       sortBy = order[(order.indexOf(sortBy) + 1) % order.length];
       $('#btn-sort-repos').textContent = labels[sortBy];
       AUDIO.playClick(710);
@@ -240,7 +240,12 @@
     if (sortBy === 'stars') {
       list.sort((a, b) => b.stars - a.stars || Number(b.featured) - Number(a.featured));
     } else if (sortBy === 'live') {
-      list.sort((a, b) => Number(Boolean(b.liveUrl || b.siteUrl)) - Number(Boolean(a.liveUrl || a.siteUrl)) || b.stars - a.stars);
+      list.sort(
+        (a, b) =>
+          Number(Boolean(b.liveUrl || b.siteUrl)) - Number(Boolean(a.liveUrl || a.siteUrl)) ||
+          Number(b.featured) - Number(a.featured) ||
+          b.stars - a.stars
+      );
     } else {
       list.sort((a, b) => Number(b.featured) - Number(a.featured) || b.stars - a.stars);
     }
