@@ -13,7 +13,7 @@ window.EC_DATA = {
     github: 'https://github.com/echang15',
     origin: 'Born in NJ · Raised in Delaware · UD ’04 Blue Hen',
     headline: 'Technical Enablement Expert · Prolific Inventor · Builder of Interactive Things',
-    bio: 'Driving AI adoption and engineering modernisation for 20,000+ engineers at Barclays after 17 years and 20+ patent filings (11 granted) at JPMorganChase. Off the clock: pointy guitars, sim-racing telemetry, 8-bit browser games, smart home hacks, and a stocked kegerator.'
+    bio: 'Driving AI adoption and engineering modernisation for 20,000+ engineers at Barclays after 17 years and 13 patents at JPMorganChase. Off the clock: smart home builds (Home Assistant, ESP32, WLED, Raspberry Pi smart mirrors), ice hockey, guitar, sim racing, and former sponsored video game player.'
   },
 
   career: [
@@ -47,7 +47,7 @@ window.EC_DATA = {
       period: '2006 — 2023 (17 yrs)',
       quote: '"Intrapreneurship is a safe way to be an entrepreneur — I reinvented myself every 2–3 years without leaving the building."',
       accomplishments: [
-        '20+ Patent Filings (11 granted) — named Prolific Inventor',
+        '13 Total Patents — named Prolific Inventor',
         'Led billion-dollar+ enterprise infrastructure programmes',
         'Built and taught New Hire Orientation for incoming engineers',
         'Drove the Leadership Engineering Advancement Program (LEAP)'
@@ -133,10 +133,10 @@ window.EC_DATA = {
     'Technical Enablement',
     'AI Adoption at Scale',
     'Engineering Modernisation',
-    'Patent Innovation (11 Granted)',
+    '13 Patents · Prolific Inventor',
     'Enterprise Infrastructure',
     'Executive Coaching & Talks',
-    'Sim Telemetry & IoT',
+    'Smart Home & IoT',
     'Web & Game Prototyping'
   ],
 
@@ -380,6 +380,30 @@ window.EC_DATA = {
       forks: 0,
       description: 'Raspberry Pi photo and video collage wall proxy serving full-resolution media from local paths or SMB/CIFS shares with caching.',
       url: 'https://github.com/echang15/local-photo-wall',
+      liveUrl: null
+    },
+    {
+      name: 'Merrit-house',
+      title: 'Merritt House · Pi Tap Board',
+      category: 'sim',
+      featured: false,
+      language: 'Python',
+      stars: 0,
+      forks: 0,
+      description: 'Raspberry Pi 4 touchscreen beer board for the kitchen kegerator showing live taps, label art, ABV/IBU, tasting notes, and Wi-Fi phone management.',
+      url: 'https://github.com/echang15/Merrit-house',
+      liveUrl: null
+    },
+    {
+      name: 'Guitar-collection',
+      title: 'Guitar Collection App',
+      category: 'web',
+      featured: false,
+      language: 'Python',
+      stars: 0,
+      forks: 0,
+      description: 'Self-hosted Docker & SQLite web app for cataloging guitars, woods, pickups, HEIC photos, purchase history, and exporting the static web showcase.',
+      url: 'https://github.com/echang15/Guitar-collection',
       liveUrl: null
     },
     {

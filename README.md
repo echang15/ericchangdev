@@ -5,15 +5,15 @@ A retro-modern, tactile hardware portfolio built for GitHub Pages with **zero bu
 ## Highlights
 
 - **EC-82 Pocket Synth & Live Oscilloscope**: Playable 8-key synthesizer (`A`–`K` or tap/click) with switchable waveforms (`8-BIT SQR`, `SHRED SAW`, `WARM TRI`), draggable rotary Cutoff & Drive knobs, Auto Riff demo, and real-time Canvas waveform scope.
-- **Career & LinkedIn Signal Path**: 4-channel interactive selector spanning University of Delaware (`'04`), Top Line Express, JPMorganChase (17 years · 20+ patent filings, 11 granted), and Barclays (Technical Enablement Expert · AI adoption for 20k+ engineers), paired with *The Unwritten Syllabus* rule deck and direct LinkedIn link (`linkedin.com/in/echang15`).
+- **Career & LinkedIn Signal Path**: 4-channel interactive selector spanning University of Delaware (`'04`), Top Line Express, JPMorganChase (17 years · 13 total patents), and Barclays (Technical Enablement Expert · AI adoption for 20k+ engineers), paired with *The Unwritten Syllabus* rule deck and direct LinkedIn link (`linkedin.com/in/echang15`).
 - **Live GitHub Cartridge Bay**: Auto-syncs public repository stats from the GitHub API with offline-safe fallback, category filters, instant search, sort toggles, and an in-page **Arcade CRT Modal** to launch Eric's live GitHub Pages games and apps directly on the page.
 - **Off The Clock Interactive Rack**:
   - **Smart Home Lab**: Live animated 16-LED WLED strip with color presets plus interactive toggles for Home Assistant Core, custom ESP32 chips, WLED house/rig strips, and Raspberry Pi smart mirrors.
   - **Ice Hockey & Former Sponsored Gamer**: Toggleable OLED scoreboard with synthesized stadium goal horn (`knights-hockey`) and former sponsored video game player mode (`$50/mo · UD ’04` + `cs2-dash`).
-  - **Shred Rack**: Guitar showcase + playable high-gain/clean power-chord amp pads.
+  - **Shred Rack**: Guitar showcase + playable high-gain/clean power-chord amp pads (`guitars` & `Guitar-collection`).
   - **Race Hub**: Sim-racing tachometer with 12-LED shift light bar, manual upshift/downshift paddles, throttle rev limiter, and synthesized engine audio.
   - **Pi Smart Mirror (`MMM-Dad-Jokes`)**: Live MagicMirror²-style widget powered by `icanhazdadjoke.com`.
-  - **Merritt Brew House**: Interactive 3-tap kegerator pour list + quick links to CS2 Stadium Dash, UD Career Talk, and Autobiography.
+  - **Merritt Brew House**: Interactive 3-tap kegerator pour list linked to `ontap` and the Raspberry Pi touchscreen board (`Merrit-house`).
 - **Command Palette (`⌘K`)**, **Interactive Terminal (`` ` ``)**, **Dark / Cream Studio Chassis Toggle**, and a **Konami Code** easter egg.
 
 ## Deploying on GitHub Pages

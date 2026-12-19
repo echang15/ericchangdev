@@ -446,7 +446,7 @@
         };
       });
 
-      const liveCount = liveRepos.filter((r) => r.has_pages).length;
+      const liveCount = repos.filter((r) => r.liveUrl).length;
       if (liveCount > 0) $('#stat-live').textContent = String(liveCount);
 
       syncText.textContent = `LIVE SYNCED WITH GITHUB API · ${liveRepos.length} PUBLIC REPOS`;
@@ -1102,7 +1102,7 @@
           DATA.career.forEach((c) => print(`[${c.period}] ${c.org} — ${c.role}`));
           break;
         case 'patents':
-          print('20+ patent filings (11 granted) during 17 years at JPMorganChase — named Prolific Inventor.', 'term-accent');
+          print('13 total patents during 17 years at JPMorganChase — named Prolific Inventor.', 'term-accent');
           break;
         case 'hobbies':
           print('Off The Clock — Hardware & Hobbies:');
