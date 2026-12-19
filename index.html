@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
   <!-- TOP HARDWARE RACK BAR -->
@@ -76,7 +76,7 @@
                 Prolific inventor, engineering leader, and relentless builder of playful, interactive things.
               </p>
               <p class="hero-bio">
-                Today I run the Global Expert Engineer Programme and drive <strong>AI adoption for 20,000+ engineers</strong> at Barclays, following 17 years and <strong>13 patents</strong> at JPMorganChase. Off the clock: <strong>smart home tinkering</strong> (Home Assistant, custom ESP32 chips, WLED setups, Raspberry Pi smart mirrors), <strong>ice hockey</strong>, <strong>guitar</strong>, sim racing, and proud <strong>former sponsored video game player</strong>.
+                Today I run the Global Expert Engineer Programme and drive <strong>AI adoption for 20,000+ engineers</strong> at Barclays, following 17 years and <strong>13 patents</strong> at JPMorganChase. Off the clock: <strong>smart home tinkering</strong> (Home Assistant, custom ESP32 chips, WLED setups, Raspberry Pi smart mirrors), <strong>ice hockey</strong>, <strong>guitar</strong>, sim racing, <strong>retired pro wedding photographer (50+ weddings)</strong>, and <strong>former sponsored video game player</strong>.
               </p>
             </div>
 
@@ -544,6 +544,56 @@
               <a href="https://github.com/echang15/ontap" target="_blank" rel="noopener noreferrer" class="hw-btn hw-btn--sm">ONTAP REPO ↗</a>
             </div>
           </div>
+
+          <!-- MODULE 7 (PANORAMIC): RETIRED PRO WEDDING PHOTOGRAPHER -->
+          <div class="module screws module--wide">
+            <div class="module-header">
+              <span class="module-label">
+                <span class="led led--amber" aria-hidden="true"></span>
+                SHUTTER DECK // RETIRED PRO WEDDING PHOTOGRAPHER
+              </span>
+              <span class="module-code">50+ WEDDINGS · COLORADO · ICE RINKS · WINERIES · ZOOS</span>
+            </div>
+
+            <div class="shutter-layout">
+              <div class="oled-screen has-scanlines viewfinder">
+                <div class="viewfinder-flash" id="vf-flash" aria-hidden="true"></div>
+                <div class="vf-top">
+                  <span id="vf-badge">AF-C // FULL FRAME VIEWFINDER</span>
+                  <span id="vf-frame-tag">FRAME 01 / 05</span>
+                </div>
+                <div>
+                  <h3 class="vf-title" id="vf-title">Colorado Destination Wedding</h3>
+                  <p class="vf-note" id="vf-note">
+                    Traveled out to Colorado to shoot mountain backdrops, crisp high-altitude golden hour light, and sweeping destination portraits.
+                  </p>
+                </div>
+                <div class="vf-exposure" id="vf-exposure">f/1.4 · 1/2000s · ISO 100 · 35mm</div>
+              </div>
+
+              <div class="shutter-controls">
+                <div>
+                  <div class="module-code" style="margin-bottom:8px;">SELECT VENUE MEMORY</div>
+                  <div class="guitar-selector" id="photo-chips" role="group" aria-label="Wedding photography locations" style="margin-bottom:0;"></div>
+                </div>
+
+                <div class="shutter-counter-row">
+                  <div>
+                    <div class="knob-label">Career Archive</div>
+                    <div class="node-name">50+ Weddings Shot</div>
+                  </div>
+                  <div style="text-align:right;">
+                    <div class="knob-label">Shutter Count</div>
+                    <div class="shutter-counter-val" id="shutter-count">50+</div>
+                  </div>
+                </div>
+
+                <button type="button" class="hw-btn hw-btn--primary" id="btn-snap-shutter">
+                  SNAP SHUTTER &amp; ADVANCE FRAME
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -616,8 +666,8 @@
   <!-- TOAST -->
   <div class="toast" id="ec-toast" role="status" aria-live="polite"></div>
 
-  <script src="js/data.js"></script>
-  <script src="js/audio.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/data.js?v=3"></script>
+  <script src="js/audio.js?v=3"></script>
+  <script src="js/app.js?v=3"></script>
 </body>
 </html>

@@ -271,6 +271,54 @@
     });
   }
 
+  function playShutter() {
+    if (!state.enabled) return;
+    const ctx = ensureContext();
+    if (!ctx) return;
+
+    const now = ctx.currentTime;
+    // Short mechanical shutter curtain noise burst
+    const len = Math.floor(ctx.sampleRate * 0.085);
+    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    const ch = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) {
+      const env = i < len * 0.35 ? 1 - i / (len * 0.35) : Math.max(0, 0.7 - (i - len * 0.45) / (len * 0.45));
+      ch[i] = (Math.random() * 2 - 1) * Math.max(0, env);
+    }
+
+    const noise = ctx.createBufferSource();
+    noise.buffer = buf;
+
+    const bp = ctx.createBiquadFilter();
+    bp.type = 'bandpass';
+    bp.frequency.setValueAtTime(2400, now);
+    bp.Q.value = 1.4;
+
+    const ng = ctx.createGain();
+    ng.gain.setValueAtTime(0.45, now);
+    ng.gain.exponentialRampToValueAtTime(0.001, now + 0.085);
+
+    noise.connect(bp);
+    bp.connect(ng);
+    ng.connect(state.master);
+    noise.start(now);
+
+    // Metallic mirror-slap latch clicks (open + close)
+    [0, 0.042].forEach((offset, idx) => {
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(idx === 0 ? 1150 : 880, now + offset);
+      osc.frequency.exponentialRampToValueAtTime(190, now + offset + 0.022);
+      g.gain.setValueAtTime(0.28, now + offset);
+      g.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.025);
+      osc.connect(g);
+      g.connect(state.master);
+      osc.start(now + offset);
+      osc.stop(now + offset + 0.028);
+    });
+  }
+
   window.EC_AUDIO = {
     state,
     ensureContext,
@@ -282,6 +330,7 @@
     playShiftPop,
     playFanfare,
     playGoalHorn,
+    playShutter,
     getAnalyser: () => state.analyser,
     setEnabled(val) {
       state.enabled = Boolean(val);

@@ -944,6 +944,62 @@
     renderMode();
   }
 
+  function initShutterDeck() {
+    const chipsWrap = $('#photo-chips');
+    const flashEl = $('#vf-flash');
+    if (!chipsWrap || !DATA.photoFrames) return;
+
+    let frameIdx = 0;
+    let snaps = 50;
+
+    chipsWrap.innerHTML = DATA.photoFrames
+      .map(
+        (f, i) => `
+      <button type="button" class="guitar-chip ${i === 0 ? 'is-active' : ''}" data-frame="${i}">${f.short}</button>
+    `
+      )
+      .join('');
+
+    const renderFrame = () => {
+      const f = DATA.photoFrames[frameIdx];
+      $('#vf-frame-tag').textContent = `FRAME ${String(frameIdx + 1).padStart(2, '0')} / ${String(DATA.photoFrames.length).padStart(2, '0')}`;
+      $('#vf-title').textContent = f.title;
+      $('#vf-note').textContent = f.note;
+      $('#vf-exposure').textContent = f.exposure;
+      $('#shutter-count').textContent = `${snaps}+`;
+      chipsWrap.querySelectorAll('[data-frame]').forEach((b) => {
+        b.classList.toggle('is-active', Number(b.dataset.frame) === frameIdx);
+      });
+    };
+
+    const triggerFlash = () => {
+      flashEl.classList.remove('is-flashing');
+      void flashEl.offsetWidth;
+      flashEl.classList.add('is-flashing');
+      setTimeout(() => flashEl.classList.remove('is-flashing'), 70);
+    };
+
+    chipsWrap.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-frame]');
+      if (!btn) return;
+      frameIdx = Number(btn.dataset.frame);
+      AUDIO.playClick(700);
+      renderFrame();
+    });
+
+    $('#btn-snap-shutter').addEventListener('click', () => {
+      if (typeof AUDIO.playShutter === 'function') AUDIO.playShutter();
+      else AUDIO.playClick(920);
+      triggerFlash();
+      snaps++;
+      frameIdx = (frameIdx + 1) % DATA.photoFrames.length;
+      renderFrame();
+      showToast(`📸 Captured: ${DATA.photoFrames[frameIdx].title}`);
+    });
+
+    renderFrame();
+  }
+
   /* ------------------------------------------------------------------------
      COMMAND PALETTE (⌘K / Ctrl+K)
      ------------------------------------------------------------------------ */
@@ -954,7 +1010,8 @@
       { title: 'Launch Interactive Terminal', sub: 'eric@ec82:~$', run: () => openTerminal() },
       { title: 'Jump to Career Signal Path', sub: 'Barclays · JPMC · Top Line · UD', run: () => $('#career').scrollIntoView({ behavior: 'smooth' }) },
       { title: 'Jump to Cartridge Bay (Repos)', sub: 'Live GitHub Explorer', run: () => $('#repos').scrollIntoView({ behavior: 'smooth' }) },
-      { title: 'Jump to Off The Clock Rack', sub: 'Smart Home · Hockey · Guitar · Esports · Sim', run: () => $('#playground').scrollIntoView({ behavior: 'smooth' }) },
+      { title: 'Jump to Off The Clock Rack', sub: 'Smart Home · Hockey · Guitar · Wedding Photo · Sim', run: () => $('#playground').scrollIntoView({ behavior: 'smooth' }) },
+      { title: 'Snap Wedding Shutter Frame', sub: '50+ Weddings · Colorado · Ice Rinks · Wineries · Zoos', run: () => { $('#btn-snap-shutter').scrollIntoView({ behavior: 'smooth', block: 'center' }); $('#btn-snap-shutter').click(); } },
       { title: 'Sound Ice Hockey Goal Horn', sub: 'Knights Hockey Arena Module', run: () => { $('#playground').scrollIntoView({ behavior: 'smooth' }); $('#arena-mode-hockey').click(); $('#btn-arena-trigger').click(); } },
       { title: 'Toggle Studio Chassis Theme', sub: 'Dark Studio / Dieter Rams Cream', run: () => $('#btn-theme-toggle').click() },
       { title: 'Pull Fresh Dad Joke', sub: 'Pi Smart Mirror · MMM-Dad-Jokes', run: () => { $('#playground').scrollIntoView({ behavior: 'smooth' }); $('#btn-new-joke').click(); } }
@@ -1081,7 +1138,7 @@
     };
 
     print('EC-82 WORKSTATION OS v2.6 // ERIC CHANG (echang15)', 'term-accent');
-    print('Type "help" for available commands. Try "whoami", "hobbies", "horn", or "play thwack".', 'term-muted');
+    print('Type "help" for available commands. Try "whoami", "hobbies", "snap", "horn", or "play thwack".', 'term-muted');
 
     function handleCommand(raw) {
       const cmd = raw.trim();
@@ -1092,7 +1149,7 @@
 
       switch (verb) {
         case 'help':
-          print('Commands: whoami | career | patents | hobbies | repos | play <game> | guitars | taps | horn | lessons | joke | linkedin | theme | clear');
+          print('Commands: whoami | career | patents | hobbies | snap | horn | repos | play <game> | guitars | taps | lessons | joke | linkedin | theme | clear');
           break;
         case 'whoami':
           print(`${DATA.profile.name} (@${DATA.profile.handle}) — ${DATA.profile.headline}`);
@@ -1107,6 +1164,11 @@
         case 'hobbies':
           print('Off The Clock — Hardware & Hobbies:');
           DATA.hobbies.forEach((h) => print(`  • ${h}`));
+          break;
+        case 'snap':
+        case 'photo':
+          AUDIO.playShutter();
+          print('📸 CLICK! Retired pro wedding photographer — 50+ weddings from Colorado to ice rinks, wineries & zoos.', 'term-accent');
           break;
         case 'horn':
           AUDIO.playGoalHorn();
@@ -1261,6 +1323,7 @@
     initRaceHub();
     initDadJokes();
     initKegerator();
+    initShutterDeck();
     initCommandPalette();
     initTerminal();
     initGlobalShortcuts();

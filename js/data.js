@@ -13,7 +13,7 @@ window.EC_DATA = {
     github: 'https://github.com/echang15',
     origin: 'Born in NJ · Raised in Delaware · UD ’04 Blue Hen',
     headline: 'Technical Enablement Expert · Prolific Inventor · Builder of Interactive Things',
-    bio: 'Driving AI adoption and engineering modernisation for 20,000+ engineers at Barclays after 17 years and 13 patents at JPMorganChase. Off the clock: smart home builds (Home Assistant, ESP32, WLED, Raspberry Pi smart mirrors), ice hockey, guitar, sim racing, and former sponsored video game player.'
+    bio: 'Driving AI adoption and engineering modernisation for 20,000+ engineers at Barclays after 17 years and 13 patents at JPMorganChase. Off the clock: smart home builds (Home Assistant, ESP32, WLED, Raspberry Pi smart mirrors), ice hockey, guitar, sim racing, retired pro wedding photographer (50+ weddings), and former sponsored video game player.'
   },
 
   career: [
@@ -453,10 +453,49 @@ window.EC_DATA = {
 
   hobbies: [
     'Smart Home Lab — running Home Assistant, building custom ESP32 chips, WLED lighting setups, and Raspberry Pi smart mirrors',
+    'Wedding Photography — retired pro photographer with 50+ weddings captured across Colorado, ice rinks, wineries, and zoos',
     'Ice Hockey — hitting the ice & running the serverless Knights Hockey portal',
     'Guitar — two decades of pointy headstocks, Floyd Roses, and high-gain riffs',
     'Gaming & Esports — former sponsored video game player ($50/mo at UD ’04!) + CS2 5v10 broadcast dashboards',
     'Sim Racing — Automobilista 2 & Assetto Corsa Rally telemetry synced to Home Assistant & WLED'
+  ],
+
+  photoFrames: [
+    {
+      id: 'colorado',
+      short: 'COLORADO',
+      title: 'Colorado Destination Wedding',
+      exposure: 'f/1.4 · 1/2000s · ISO 100 · 35mm',
+      note: 'Traveled out to Colorado to shoot mountain backdrops, crisp high-altitude golden hour light, and sweeping destination portraits.'
+    },
+    {
+      id: 'icerink',
+      short: 'ICE RINK',
+      title: 'On The Ice Rink',
+      exposure: 'f/2.0 · 1/640s · ISO 1600 · 70–200mm',
+      note: 'Bringing two worlds together — shooting wedding moments right on the ice under harsh arena lighting without missing a single beat.'
+    },
+    {
+      id: 'winery',
+      short: 'WINERY',
+      title: 'Vineyard & Winery Sunset',
+      exposure: 'f/1.8 · 1/1000s · ISO 200 · 85mm',
+      note: 'Warm sunset rows, barrel-room candids, and golden backlight cutting straight through the vines.'
+    },
+    {
+      id: 'zoo',
+      short: 'ZOO',
+      title: 'At The Zoo',
+      exposure: 'f/2.8 · 1/500s · ISO 400 · 24–70mm',
+      note: 'Unscripted wildlife cameos, vibrant outdoor color, and unforgettable wedding portraits you definitely don’t get in a ballroom.'
+    },
+    {
+      id: 'retired',
+      short: '50+ WEDDINGS',
+      title: 'Retired Pro Behind The Lens',
+      exposure: '50+ WEDDINGS · FULL FRAME · RAW',
+      note: '50+ weddings shot professionally — mastering high-pressure live timelines, low-light receptions, and once-in-a-lifetime unscripted moments.'
+    }
   ],
 
   fallbackDadJokes: [
