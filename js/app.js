@@ -106,7 +106,7 @@
         const root = riffs[riffIdx % riffs.length];
         riffIdx++;
         AUDIO.playPowerChord(root);
-        showToast('🎸 Shredding on the ice while Claude Code ships!');
+        showToast('🎸 Juggling guitars, hockey, ESP32s & cast iron!');
       });
     }
   }
