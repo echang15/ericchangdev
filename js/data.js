@@ -403,9 +403,9 @@ window.EC_DATA = {
       language: 'Python',
       stars: 0,
       forks: 0,
-      description: 'Self-hosted Python + SQLite scan station for checking laptops, cameras, and tools in/out by tapping NFC tags and ID badges on a USB reader — with sound/color feedback and an admin dashboard.',
+      description: 'Self-hosted Python + SQLite scan station (with interactive browser demo) for checking laptops, cameras, and tools in/out by tapping NFC tags and ID badges — with sound/color feedback and an admin dashboard.',
       url: 'https://github.com/echang15/nfc-asset-tracker',
-      liveUrl: null
+      liveUrl: 'https://echang15.github.io/nfc-asset-tracker/'
     },
     {
       name: 'pillow-test',
