@@ -337,13 +337,13 @@ window.EC_DATA = {
       name: 'local-photo-wall',
       title: 'Local Photo Wall',
       category: 'sim',
-      featured: false,
+      featured: true,
       language: 'Python',
       stars: 0,
       forks: 0,
-      description: 'Raspberry Pi photo and video collage wall proxy serving full-resolution media from local paths or SMB/CIFS shares with caching.',
+      description: 'Raspberry Pi photo collage wall proxy with an interactive multi-monitor simulator — switch between Gallery, 2×2 Quad, 3×2 Studio & Kiosk layouts with live conflict-free photo leasing, SMB caching, and Ghibli-inspired sample art.',
       url: 'https://github.com/echang15/local-photo-wall',
-      liveUrl: null
+      liveUrl: 'https://echang15.github.io/local-photo-wall/'
     },
     {
       name: 'Merrit-house',
