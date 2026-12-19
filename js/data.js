@@ -12,8 +12,8 @@ window.EC_DATA = {
     linkedin: 'https://www.linkedin.com/in/echang15/',
     github: 'https://github.com/echang15',
     origin: 'Born in NJ · Raised in Delaware · UD ’04 Blue Hen',
-    headline: 'Technical Enablement Expert · Prolific Inventor · Builder of Interactive Things',
-    bio: 'Driving AI adoption and engineering modernisation for 20,000+ engineers at Barclays after 17 years and 13 patents at JPMorganChase. Off the clock: smart home builds (Home Assistant, ESP32, WLED, Raspberry Pi smart mirrors), ice hockey, karate black belt, guitar, woodworking, cooking, former homebrewer (beer, cider & wine), sim racing, retired pro wedding photographer (50+ weddings), and former sponsored video game player.'
+    headline: 'People-First Mentor · Technical Enablement Expert · Prolific Inventor · Builder of Interactive Things',
+    bio: 'Passionate mentor who cares deeply about people — living for those “a-ha” moments and helping others break out of their comfort zones. Driving AI adoption and engineering modernisation for 20,000+ engineers at Barclays after 17 years and 13 patents at JPMorganChase. Off the clock: smart home builds (Home Assistant, ESP32, WLED, walnut-framed Raspberry Pi smart mirror), ice hockey, karate black belt, guitar, woodworking, cooking, former homebrewer (beer, cider & wine), haptic sim racing, retired pro photographer (50+ weddings), and former sponsored video game player.'
   },
 
   career: [
