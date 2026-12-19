@@ -167,18 +167,6 @@ window.EC_DATA = {
       liveUrl: null
     },
     {
-      name: 'thwack-disc-golf',
-      title: 'THWACK! Disc Golf',
-      category: 'games',
-      featured: true,
-      language: 'JavaScript',
-      stars: 0,
-      forks: 0,
-      description: 'Three-press timing browser disc golf game (Aim, Power, Release) with tree ricochet physics, 5 holes, and up to 5 players. Pure static JS.',
-      url: 'https://github.com/echang15/thwack-disc-golf',
-      liveUrl: 'https://echang15.github.io/thwack-disc-golf/'
-    },
-    {
       name: 'mainframe-meltdown',
       title: 'Mainframe Meltdown',
       category: 'games',

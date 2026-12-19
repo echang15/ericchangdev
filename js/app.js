@@ -1231,7 +1231,7 @@
     };
 
     print('EC-82 WORKSTATION OS v2.6 // ERIC CHANG (echang15)', 'term-accent');
-    print('Type "help" for available commands. Try "whoami", "hobbies", "snap", "horn", or "play thwack".', 'term-muted');
+    print('Type "help" for available commands. Try "whoami", "hobbies", "snap", "horn", or "play mainframe".', 'term-muted');
 
     function handleCommand(raw) {
       const cmd = raw.trim();
@@ -1283,7 +1283,7 @@
             closeTerminal();
             openArcadeModal(hit.title, hit.liveUrl);
           } else {
-            print(`No live cartridge matching "${arg}". Try: thwack, mainframe, stump, cricket, guitars, ontap`, 'term-err');
+            print(`No live cartridge matching "${arg}". Try: mainframe, stump, cricket, guitars, ontap`, 'term-err');
           }
           break;
         }
