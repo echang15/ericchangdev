@@ -412,7 +412,7 @@
     });
 
     renderRepos();
-    $('#stat-live').textContent = String(repos.filter((r) => r.liveUrl).length);
+    $('#stat-live').textContent = String(repos.filter((r) => r.liveUrl || r.siteUrl).length);
     syncLiveGitHub();
   }
 
@@ -446,7 +446,7 @@
         };
       });
 
-      const liveCount = repos.filter((r) => r.liveUrl).length;
+      const liveCount = repos.filter((r) => r.liveUrl || r.siteUrl).length;
       if (liveCount > 0) $('#stat-live').textContent = String(liveCount);
 
       syncText.textContent = `LIVE SYNCED WITH GITHUB API · ${liveRepos.length} PUBLIC REPOS`;
@@ -465,7 +465,7 @@
       if (activeCategory === 'sim' && r.category !== 'sim') return false;
       if (activeCategory === 'talks' && r.category !== 'talks') return false;
       if (activeCategory === 'web' && r.category !== 'web') return false;
-      if (activeCategory === 'live' && !r.liveUrl) return false;
+      if (activeCategory === 'live' && !r.liveUrl && !r.siteUrl) return false;
       if (searchQuery) {
         const hay = `${r.name} ${r.title} ${r.description} ${r.language}`.toLowerCase();
         if (!hay.includes(searchQuery)) return false;
@@ -476,7 +476,7 @@
     if (sortBy === 'stars') {
       list.sort((a, b) => b.stars - a.stars || Number(b.featured) - Number(a.featured));
     } else if (sortBy === 'live') {
-      list.sort((a, b) => Number(Boolean(b.liveUrl)) - Number(Boolean(a.liveUrl)) || b.stars - a.stars);
+      list.sort((a, b) => Number(Boolean(b.liveUrl || b.siteUrl)) - Number(Boolean(a.liveUrl || a.siteUrl)) || b.stars - a.stars);
     } else {
       list.sort((a, b) => Number(b.featured) - Number(a.featured) || b.stars - a.stars);
     }
@@ -515,7 +515,9 @@
             ${
               r.liveUrl
                 ? `<button type="button" class="hw-btn hw-btn--sm hw-btn--primary btn-launch-live" data-title="${r.title}" data-url="${r.liveUrl}">▶ LAUNCH</button>`
-                : ''
+                : r.siteUrl
+                  ? `<a class="hw-btn hw-btn--sm hw-btn--primary" href="${r.siteUrl}" target="_blank" rel="noopener noreferrer">LIVE SITE ↗</a>`
+                  : ''
             }
             <a class="hw-btn hw-btn--sm" href="${r.url}" target="_blank" rel="noopener noreferrer">CODE ↗</a>
           </div>
@@ -882,8 +884,8 @@
         $('#arena-note').textContent =
           'Lifelong ice hockey player & builder of the NHL-style Knights Hockey team portal (schedules, skater/goalie stats, and game-day rosters on AWS).';
         $('#btn-arena-trigger').textContent = 'SOUND GOAL HORN';
-        $('#arena-repo-link').textContent = 'KNIGHTS HOCKEY ↗';
-        $('#arena-repo-link').href = 'https://github.com/echang15/knights-hockey';
+        $('#arena-repo-link').textContent = 'DEKNIGHTSHOCKEY.COM ↗';
+        $('#arena-repo-link').href = 'https://deknightshockey.com';
       } else {
         $('#arena-badge').textContent = '$50/MO · UD ’04';
         $('#arena-kicker').textContent = 'FORMER SPONSORED VIDEO GAME PLAYER';
@@ -1101,13 +1103,21 @@
     ];
 
     repos
-      .filter((r) => r.liveUrl)
+      .filter((r) => r.liveUrl || r.siteUrl)
       .forEach((r) => {
-        cmds.push({
-          title: `▶ Launch ${r.title}`,
-          sub: `Live GitHub Pages · ${r.name}`,
-          run: () => openArcadeModal(r.title, r.liveUrl)
-        });
+        if (r.liveUrl) {
+          cmds.push({
+            title: `▶ Launch ${r.title}`,
+            sub: `Live GitHub Pages · ${r.name}`,
+            run: () => openArcadeModal(r.title, r.liveUrl)
+          });
+        } else if (r.siteUrl) {
+          cmds.push({
+            title: `↗ Open ${r.title}`,
+            sub: r.siteUrl.replace(/^https?:\/\//, ''),
+            run: () => window.open(r.siteUrl, '_blank')
+          });
+        }
       });
 
     return cmds;

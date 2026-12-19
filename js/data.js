@@ -362,13 +362,14 @@ window.EC_DATA = {
       name: 'knights-hockey',
       title: 'Knights Hockey',
       category: 'web',
-      featured: false,
+      featured: true,
       language: 'TypeScript',
       stars: 0,
       forks: 0,
-      description: 'NHL-style hockey team portal with schedules, scores, skater/goalie stats, game-day availability, and admin UI running serverless on AWS for pennies/month.',
+      description: 'NHL-style hockey team portal (deknightshockey.com) with schedules, scores, skater/goalie stats, game-day availability, and admin UI running serverless on AWS for pennies/month.',
       url: 'https://github.com/echang15/knights-hockey',
-      liveUrl: null
+      liveUrl: null,
+      siteUrl: 'https://deknightshockey.com'
     },
     {
       name: 'local-photo-wall',
