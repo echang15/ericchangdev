@@ -454,13 +454,13 @@ window.EC_DATA = {
     'Smart Home Lab — running Home Assistant, building custom ESP32 chips, WLED lighting setups, and Raspberry Pi smart mirrors',
     'Wedding Photography — retired pro photographer with 50+ weddings captured across Colorado, ice rinks, wineries, and zoos',
     'Karate — earned my Black Belt through years of kata, sparring, and discipline',
-    'Homebrewing — used to homebrew my own beer, cider, and wine (now pouring craft kegs at Merritt Brew House)',
+    'Homebrewing — brewed beer, cider, and wine with friends, chasing Guinness clones & favorite Hefeweizens (now pouring craft kegs at Merritt Brew House)',
     'Woodworking — built cabinets, desks, bookcases, and plenty of cutting boards in walnut, maple, and purpleheart (survived 1 major router vs. pinky incident)',
     'Cooking — sous vide (cooking with science), self-taught French technique, pellet grill, strong opinions on cooking oils, and Team Garlic for life',
     'Ice Hockey — hitting the ice & running the serverless Knights Hockey portal (deknightshockey.com)',
     'Guitar — two decades of pointy headstocks, Floyd Roses, and high-gain riffs',
     'Gaming & Esports — former sponsored video game player ($50/mo at UD ’04!) + CS2 5v10 broadcast dashboards',
-    'Sim Racing — Automobilista 2 & Assetto Corsa Rally telemetry synced to Home Assistant & WLED'
+    'Sim Racing — custom-built racing cockpit wired with haptics everywhere for immersion (transporting to different worlds, not chasing the fastest lap)'
   ],
 
   woodSpecies: [

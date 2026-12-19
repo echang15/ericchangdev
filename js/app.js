@@ -439,6 +439,7 @@
       const dt = Math.min(0.05, (now - lastTick) / 1000);
       lastTick = now;
 
+      const telemetryBox = $('#race-telemetry');
       if (throttling) {
         const accel = (6200 / gearRatios[gear]) * 1.45;
         rpm += accel * dt;
@@ -446,8 +447,13 @@
           rpm = 8500 + Math.sin(now * 0.09) * 160; // Rev limiter bounce
         }
         AUDIO.updateEngine(rpm, true);
+        if (telemetryBox) {
+          const amp = 0.5 + (rpm / 8600) * 1.1;
+          telemetryBox.style.transform = `translate(${((Math.random() - 0.5) * amp).toFixed(2)}px, ${((Math.random() - 0.5) * amp).toFixed(2)}px)`;
+        }
       } else {
         rpm = Math.max(1250, rpm - 3800 * dt);
+        if (telemetryBox) telemetryBox.style.transform = '';
       }
 
       const mph = Math.max(0, Math.round((rpm / 8600) * (186 / gearRatios[gear]) * 0.94));
