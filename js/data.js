@@ -285,16 +285,16 @@ window.EC_DATA = {
       liveUrl: null
     },
     {
-      name: 'ontap',
-      title: 'Merritt Brew House — On Tap',
+      name: 'avery-music-label-maker',
+      title: 'Avery Label Sheet Maker',
       category: 'web',
-      featured: false,
-      language: 'CSS',
+      featured: true,
+      language: 'HTML',
       stars: 0,
       forks: 0,
-      description: 'Live digital tap list for the home kegerator displaying current beers on draft, breweries, ABV, and tap dates.',
-      url: 'https://github.com/echang15/ontap',
-      liveUrl: 'https://echang15.github.io/ontap/'
+      description: 'Zero-dependency browser tool turning any image into a print-ready 600-DPI PDF sheet across 12 Avery templates (or custom sizes) with live Letter preview, fit/rotation, alignment nudges, and partial-sheet offsets — 100% client-side.',
+      url: 'https://github.com/echang15/avery-music-label-maker',
+      liveUrl: 'https://echang15.github.io/avery-music-label-maker/'
     },
     {
       name: 'autobio',
