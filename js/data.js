@@ -141,6 +141,18 @@ window.EC_DATA = {
       liveUrl: 'https://echang15.github.io/light-show/'
     },
     {
+      name: 'revit-model',
+      title: 'Revit Markup to Specs',
+      category: 'web',
+      featured: true,
+      language: 'Python',
+      stars: 0,
+      forks: 0,
+      description: 'Turns architects’ redline markups into human-reviewed Revit edits via Gemini and Model MCP — with a live interactive browser demo walking through specs on a sample 3-story townhouse.',
+      url: 'https://github.com/echang15/revit-model',
+      liveUrl: 'https://echang15.github.io/revit-model/'
+    },
+    {
       name: 'MMM-Dad-Jokes',
       title: 'MMM-Dad-Jokes',
       category: 'sim',
