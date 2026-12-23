@@ -129,6 +129,18 @@ window.EC_DATA = {
       liveUrl: null
     },
     {
+      name: 'light-show',
+      title: 'WLED Light Show',
+      category: 'sim',
+      featured: true,
+      language: 'Python',
+      stars: 0,
+      forks: 0,
+      description: 'Music-synchronised light show driving WLED strips, a 64×64 LED matrix, and Philips Hue from a live web UI — with an interactive browser demo choreographed to Trans-Siberian Orchestra.',
+      url: 'https://github.com/echang15/light-show',
+      liveUrl: 'https://echang15.github.io/light-show/'
+    },
+    {
       name: 'MMM-Dad-Jokes',
       title: 'MMM-Dad-Jokes',
       category: 'sim',
