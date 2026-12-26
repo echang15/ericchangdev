@@ -153,6 +153,30 @@ window.EC_DATA = {
       liveUrl: 'https://echang15.github.io/revit-model/'
     },
     {
+      name: 'roma-racing',
+      title: 'Roma Horizon',
+      category: 'games',
+      featured: true,
+      language: 'TypeScript',
+      stars: 0,
+      forks: 0,
+      description: '3D Three.js arcade checkpoint racer starring a Giallo Modena Ferrari Roma across Sunset Coast, Neon Metro, and Alpine Dusk — with real twin-turbo V8 audio, turbo boost, and synthwave radio.',
+      url: 'https://github.com/echang15/roma-racing',
+      liveUrl: 'https://echang15.github.io/roma-racing/'
+    },
+    {
+      name: 'Snapshot',
+      title: 'Snapshot Hockey Trainer',
+      category: 'sim',
+      featured: true,
+      language: 'JavaScript',
+      stars: 0,
+      forks: 0,
+      description: 'Camera-tracked hockey shooting trainer where you rip real pucks at a projected 3D goalie — with shot-speed tracking, stickhandling deke detection, shootout & H-O-R-S-E modes, and a local arena announcer.',
+      url: 'https://github.com/echang15/Snapshot',
+      liveUrl: null
+    },
+    {
       name: 'MMM-Dad-Jokes',
       title: 'MMM-Dad-Jokes',
       category: 'sim',
